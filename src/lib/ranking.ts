@@ -12,6 +12,7 @@ export interface SearchCriteria {
   moveInDate?: string;
   mustHaves?: Criterion[];
   limit?: number;
+  sortBy?: "match" | "price_asc" | "price_desc";
 }
 export interface RankedProperty {
   property: Property;
@@ -20,6 +21,8 @@ export interface RankedProperty {
   unmet: string[];
   relaxedCriteria: string[];
   isExactMatch: boolean;
+  priceTie: boolean;
+  sortBy: "match" | "price_asc" | "price_desc";
 }
 
 function checksFor(p: Property, c: SearchCriteria): Record<Criterion, boolean | undefined> {
@@ -66,9 +69,22 @@ export function rankProperties(properties: Property[], criteria: SearchCriteria)
   const useAlternatives = exact.length === 0 && scored.length > 0;
   const pool = useAlternatives ? scored.filter((row) => row.unmet.length === Math.min(...scored.map((item) => item.unmet.length))) : exact;
   const relaxed = useAlternatives ? [...new Set(pool.flatMap((row) => row.unmet))] : [];
-  return pool.sort((a, b) => b.score - a.score || a.property.monthly_rent_usd - b.property.monthly_rent_usd)
-    .slice(0, Math.min(100, Math.max(1, criteria.limit ?? 8)))
+  const sortBy = criteria.sortBy ?? "match";
+  const ordered = pool.sort((a, b) => sortBy === "price_asc"
+    ? a.property.monthly_rent_usd - b.property.monthly_rent_usd || b.score - a.score
+    : sortBy === "price_desc"
+      ? b.property.monthly_rent_usd - a.property.monthly_rent_usd || b.score - a.score
+      : b.score - a.score || a.property.monthly_rent_usd - b.property.monthly_rent_usd);
+  const requestedLimit = Math.min(100, Math.max(1, criteria.limit ?? 8));
+  let resultCount = Math.min(requestedLimit, ordered.length);
+  const tiePrice = sortBy === "price_asc" ? ordered[0]?.property.monthly_rent_usd : sortBy === "price_desc" ? ordered[0]?.property.monthly_rent_usd : undefined;
+  if (requestedLimit === 1 && tiePrice !== undefined) while (resultCount < ordered.length && ordered[resultCount - 1]?.property.monthly_rent_usd === ordered[resultCount]?.property.monthly_rent_usd) resultCount++;
+  const tiedAtBestPrice = tiePrice !== undefined && ordered.filter((row) => row.property.monthly_rent_usd === tiePrice).length > 1;
+  return ordered
+    .slice(0, resultCount)
     .map(({ property, score, matched, unmet }) => ({
       property, score, matched, unmet, relaxedCriteria: useAlternatives ? unmet : [], isExactMatch: unmet.length === 0 && !useAlternatives,
+      priceTie: tiedAtBestPrice && property.monthly_rent_usd === tiePrice,
+      sortBy,
     })).map((row) => ({ ...row, relaxedCriteria: useAlternatives ? relaxed : [] }));
 }

@@ -9,6 +9,8 @@ import { getPropertyDetailsInput, getPropertyDetailsTool } from "@/lib/tools/get
 import { comparePropertiesInput, comparePropertiesTool } from "@/lib/tools/compare-properties";
 import { checkAvailabilityInput, checkAvailabilityTool } from "@/lib/tools/check-availability";
 import { prepareViewingRequestInput, prepareViewingRequestTool } from "@/lib/tools/prepare-viewing-request";
+import { parseHousingIntent, type SearchArguments } from "@/lib/search-intent";
+import { detectLanguage } from "@/lib/dictionary";
 
 export const maxDuration = 60;
 const requestSchema = z.object({ messages: z.array(z.unknown()).min(1).max(30) });
@@ -36,24 +38,26 @@ export async function POST(request: Request) {
   // Never replay client-supplied assistant/tool parts; those could be forged property facts.
   const parsedMessages = validatedHistory.data.map((message, index) => ({ id: message.id ?? `user-${index}`, role: "user" as const, parts: message.parts } satisfies UIMessage));
   const openrouter = createOpenRouter({ apiKey: env.OPENROUTER_API_KEY });
+  const language = detectLanguage(latestText);
   let searchUsed = false;
-  const allAvailableIntent = /\b(all|every)\b.*\b(available|rental|rentals|houses|homes)\b|\b(show|list|browse)\s+(all|every)\b/i.test(latestText);
   const searchOnce = async (input: unknown) => {
     if (searchUsed) {
       console.warn("HOVA blocked repeated search_properties call in one user turn");
       return { ok: false as const, error: "You already searched once for this user message. Use the existing search results to answer now; do not search again." };
     }
     searchUsed = true;
-    return searchPropertiesTool(allAvailableIntent ? { limit: 100, mustHaves: [] } : input);
+    const modelArgs = searchPropertiesInput.safeParse(input);
+    const parsed = parseHousingIntent(latestText, modelArgs.success ? modelArgs.data as SearchArguments : {});
+    return searchPropertiesTool(parsed.args);
   };
   const result = streamText({
     model: openrouter(env.MODEL, { extraBody: { models: [env.MODEL, env.FALLBACK_MODEL] } }),
-    instructions: buildAgentPrompt(),
+    instructions: buildAgentPrompt(language),
     messages: await convertToModelMessages(parsedMessages),
     stopWhen: isStepCount(5),
     maxRetries: 1,
     tools: {
-      search_properties: tool({ description: "Search available rental properties once. For requests to show all available houses, set limit to 100. Return closest alternatives with unmet criteria when exact matches do not exist.", inputSchema: searchPropertiesInput, execute: searchOnce }),
+      search_properties: tool({ description: "Search available rental properties once. Set sortBy to match, price_asc, or price_desc as requested. Use limit 1 for a singular price question, limit 3 for plural, and limit 100 to list all. Return closest alternatives with unmet criteria when exact matches do not exist.", inputSchema: searchPropertiesInput, execute: searchOnce }),
       get_property_details: tool({ description: "Fetch a property's exact database record and location.", inputSchema: getPropertyDetailsInput, execute: getPropertyDetailsTool }),
       compare_properties: tool({ description: "Compare two to four property database records side by side.", inputSchema: comparePropertiesInput, execute: comparePropertiesTool }),
       check_availability: tool({ description: "Read the latest status of a property before discussing a viewing.", inputSchema: checkAvailabilityInput, execute: checkAvailabilityTool }),

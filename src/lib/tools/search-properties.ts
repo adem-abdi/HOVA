@@ -6,7 +6,7 @@ export const searchPropertiesInput = z.object({
   neighbourhood: z.string().max(80).optional(), minRent: z.number().nonnegative().optional(), maxRent: z.number().positive().optional(),
   bedrooms: z.number().int().nonnegative().optional(), furnished: z.boolean().optional(), parking: z.boolean().optional(), reliableWater: z.boolean().optional(),
   moveInDate: z.string().date().optional(), mustHaves: z.array(z.enum(["neighbourhood", "price", "bedrooms", "furnished", "parking", "reliableWater"])).max(6).default([]),
-  limit: z.number().int().min(1).max(100).default(8),
+  sortBy: z.enum(["match", "price_asc", "price_desc"]).default("match"), limit: z.number().int().min(1).max(100).default(8),
 }).refine((v) => v.minRent === undefined || v.maxRent === undefined || v.minRent <= v.maxRent, { message: "minRent cannot exceed maxRent" });
 export type SearchPropertiesInput = z.infer<typeof searchPropertiesInput>;
 export type SearchPropertiesResult = { ok: true; data: ReturnType<typeof rankProperties> } | { ok: false; error: string };
