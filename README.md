@@ -1,0 +1,49 @@
+# HOVA MVP
+
+HOVA is a mobile-first real estate search demo for Hargeisa, Somaliland. It helps renters describe what they need, searches and ranks rental homes, compares results, checks current availability, and prepares a viewing request that is created only after the customer confirms in the form.
+
+> **Demo data:** All 25 seeded homes are fictional. Neighbourhood-level coordinates are approximate, and the included illustration is a local placeholder. The listings are not real offers of accommodation.
+
+## Requirements
+
+- Node.js 22.18 or newer (the AI SDK/OpenRouter dependencies may require recent Node 22 patches)
+- npm 11+
+- Optional: a Supabase project and OpenRouter API key
+
+## Local setup
+
+1. Copy `.env.example` to `.env.local`.
+2. Set `OPENROUTER_API_KEY` for live AI chat. Without it, manual filtering still works.
+3. To use Supabase, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, then run `supabase/schema.sql` in the Supabase SQL editor and load the demo seed from `supabase/seed.sql`. If either Supabase value is absent, the server uses a seeded in-memory repository.
+4. Set a strong `ADMIN_PASSWORD` and a random `SESSION_SECRET` of at least 32 characters to enable staff sign-in at `/admin`.
+5. Optionally set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` for the embedded map. The “Open in Google Maps” link works without this key.
+6. Run `npm install`, `npm run dev`, then open `http://localhost:3000`.
+
+Environment variables are parsed with Zod on the server. Do not commit `.env.local` or expose the Supabase service-role key.
+
+## Demo scenario
+
+Enter: “I'm currently living in Germany and arriving in Hargeisa on 15 January 2027. I need a furnished two-bedroom house near Jigjiga Yar, $400 to $600 per month, with parking and reliable water.” Compare two or more results. Then ask to request a viewing. A draft confirmation card appears; no request is saved until the customer supplies their name/phone and presses **Confirm request**. The form sends contact details only to `/api/viewing-requests`; the model never receives them. The request remains `pending` until staff changes it in `/admin`.
+
+Try an impossible budget to see alternatives clearly marked as not exact matches, or search for an unavailable listing to confirm it cannot be requested. Manual search uses the same deterministic ranking code as the agent.
+
+## Checks
+
+- `npm run typecheck`
+- `npm run lint`
+- `npm test`
+- `npm run build`
+
+## Security and implementation notes
+
+- All property/request database access is server-side; both Supabase tables have RLS enabled and no anon policies.
+- Public chat/search and request routes are rate-limited and input-validated with Zod.
+- Admin routes check a signed, HTTP-only, strict-SameSite cookie on each dashboard action.
+- Viewing writes require a fresh availability check, a unique idempotency key, and explicit customer confirmation.
+- The local in-memory store is intended for a single-process demo, not production persistence. Use Supabase when deploying.
+- Search scoring and must-have relaxation are deterministic and unit-tested rather than delegated to the model.
+- The Google Maps fallback embeds approximate coordinates without a key; use a Maps key only for the keyed embed option.
+
+## Roadmap
+
+Out of scope for this MVP: property sales, engineers/construction professional profiles, QR codes, payments, reservations, subscriptions, broker/owner portals, customer accounts, voice, multi-agent systems, and vector databases.

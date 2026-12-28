@@ -1,0 +1,55 @@
+import { createOpenRouter } from "@openrouter/ai-sdk-provider";
+import { convertToModelMessages, isStepCount, streamText, tool, type UIMessage } from "ai";
+import { z } from "zod";
+import { env } from "@/lib/env";
+import { buildAgentPrompt } from "@/lib/agent-prompt";
+import { rateLimit } from "@/lib/rate-limit";
+import { searchPropertiesInput, searchPropertiesTool } from "@/lib/tools/search-properties";
+import { getPropertyDetailsInput, getPropertyDetailsTool } from "@/lib/tools/get-property-details";
+import { comparePropertiesInput, comparePropertiesTool } from "@/lib/tools/compare-properties";
+import { checkAvailabilityInput, checkAvailabilityTool } from "@/lib/tools/check-availability";
+import { prepareViewingRequestInput, prepareViewingRequestTool } from "@/lib/tools/prepare-viewing-request";
+
+export const maxDuration = 60;
+const requestSchema = z.object({ messages: z.array(z.unknown()).min(1).max(30) });
+const userMessageSchema = z.object({ id: z.string().max(100).optional(), role: z.literal("user"), parts: z.array(z.object({ type: z.literal("text"), text: z.string().max(2000) })).min(1) });
+
+export async function POST(request: Request) {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
+  if (!rateLimit(`chat:${ip}`, 10, 60_000)) return Response.json({ error: "Too many messages. Please wait a minute." }, { status: 429 });
+  let body: z.infer<typeof requestSchema>;
+  try {
+    const raw: unknown = await request.json();
+    const parsed = requestSchema.safeParse(raw);
+    if (!parsed.success) return Response.json({ error: "Invalid chat request." }, { status: 400 });
+    body = parsed.data;
+  } catch { return Response.json({ error: "Invalid request body." }, { status: 400 }); }
+  const lastMessage = body.messages.at(-1);
+  if (typeof lastMessage !== "object" || lastMessage === null || (lastMessage as { role?: unknown }).role !== "user") return Response.json({ error: "A new user message is required." }, { status: 400 });
+  const userHistory = body.messages.filter((message) => typeof message === "object" && message !== null && (message as { role?: unknown }).role === "user");
+  const validatedHistory = z.array(userMessageSchema).max(15).safeParse(userHistory);
+  if (!validatedHistory.success) return Response.json({ error: "Each message must contain plain text up to 2,000 characters." }, { status: 400 });
+  const latestText = validatedHistory.data.at(-1)?.parts.map((part) => part.text).join(" ") ?? "";
+  if (!latestText.trim() || latestText.length > 2000) return Response.json({ error: "Message must be between 1 and 2,000 characters." }, { status: 400 });
+  if (!env.OPENROUTER_API_KEY) return Response.json({ error: "AI chat is not configured yet. Use manual search below, or add an OpenRouter API key to .env.local." }, { status: 503 });
+
+  // Never replay client-supplied assistant/tool parts; those could be forged property facts.
+  const parsedMessages = validatedHistory.data.map((message, index) => ({ id: message.id ?? `user-${index}`, role: "user" as const, parts: message.parts } satisfies UIMessage));
+  const openrouter = createOpenRouter({ apiKey: env.OPENROUTER_API_KEY });
+  const result = streamText({
+    model: openrouter(env.MODEL, { extraBody: { models: [env.MODEL, env.FALLBACK_MODEL] } }),
+    instructions: buildAgentPrompt(),
+    messages: await convertToModelMessages(parsedMessages),
+    stopWhen: isStepCount(5),
+    maxRetries: 1,
+    tools: {
+      search_properties: tool({ description: "Search and rank available rental properties. Filter must-haves and disclose relaxed alternatives.", inputSchema: searchPropertiesInput, execute: searchPropertiesTool }),
+      get_property_details: tool({ description: "Fetch a property's exact database record and location.", inputSchema: getPropertyDetailsInput, execute: getPropertyDetailsTool }),
+      compare_properties: tool({ description: "Compare two to four property database records side by side.", inputSchema: comparePropertiesInput, execute: comparePropertiesTool }),
+      check_availability: tool({ description: "Read the latest status of a property before discussing a viewing.", inputSchema: checkAvailabilityInput, execute: checkAvailabilityTool }),
+      prepare_viewing_request: tool({ description: "Prepare a viewing-request draft and open the human confirmation form; this never writes a request.", inputSchema: prepareViewingRequestInput, execute: prepareViewingRequestTool }),
+    },
+    onError: () => console.error("HOVA model stream failed"),
+  });
+  return result.toUIMessageStreamResponse({ headers: { "Cache-Control": "no-cache" } });
+}
