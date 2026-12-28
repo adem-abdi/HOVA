@@ -14,7 +14,7 @@ HOVA is a mobile-first real estate search demo for Hargeisa, Somaliland. It help
 
 1. Copy `.env.example` to `.env.local`.
 2. Set `OPENROUTER_API_KEY` for live AI chat. Without it, manual filtering still works.
-3. To use Supabase, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`, then run `supabase/schema.sql` in the Supabase SQL editor and load the demo seed from `supabase/seed.sql`. If either Supabase value is absent, the server uses a seeded in-memory repository.
+3. To use Supabase, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the project URL and a **server-side secret/service-role key** (never a publishable/anon key), then run `supabase/schema.sql` in the Supabase SQL editor and load the demo seed from `supabase/seed.sql`. If either Supabase value is absent, the server uses a seeded in-memory repository. A publishable/anon key is rejected explicitly because RLS can otherwise hide rows and make searches look empty.
 4. Set a strong `ADMIN_PASSWORD` and a random `SESSION_SECRET` of at least 32 characters to enable staff sign-in at `/admin`.
 5. Optionally set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` for the embedded map. The “Open in Google Maps” link works without this key.
 6. Run `npm install`, `npm run dev`, then open `http://localhost:3000`.
@@ -36,7 +36,7 @@ Try an impossible budget to see alternatives clearly marked as not exact matches
 
 ## Security and implementation notes
 
-- All property/request database access is server-side; both Supabase tables have RLS enabled and no anon policies.
+- All property/request database access is server-side; both Supabase tables have RLS enabled and no anon policies. The repository verifies that the configured server key is not a publishable key and logs row counts/query failures without logging credentials.
 - Public chat/search and request routes are rate-limited and input-validated with Zod.
 - Admin routes check a signed, HTTP-only, strict-SameSite cookie on each dashboard action.
 - Viewing writes require a fresh availability check, a unique idempotency key, and explicit customer confirmation.

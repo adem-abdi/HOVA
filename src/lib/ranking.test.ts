@@ -21,4 +21,13 @@ describe("rankProperties", () => {
   it("returns an empty list when no listings are available in the supplied data", () => {
     expect(rankProperties([], { mustHaves: ["parking"] })).toEqual([]);
   });
+  it("returns closest labelled alternatives when preferences have no exact match even without mustHaves", () => {
+    const result = rankProperties(seedProperties, { neighbourhood: "Jigjiga Yar", minRent: 1000, maxRent: 1200, bedrooms: 2, furnished: true, parking: true, reliableWater: true });
+    expect(result.length).toBeGreaterThan(0);
+    expect(result.every((item) => !item.isExactMatch && item.unmet.includes("monthly rent $1000–$1200"))).toBe(true);
+  });
+  it("returns every available listing when limit is 100", () => {
+    const result = rankProperties(seedProperties, { limit: 100 });
+    expect(result.length).toBe(seedProperties.filter((property) => property.status === "available").length);
+  });
 });

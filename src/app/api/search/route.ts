@@ -6,5 +6,7 @@ export async function POST(request: Request) {
   if (!rateLimit(`search:${ip}`, 30, 60_000)) return Response.json({ error: "Too many searches. Please wait a minute." }, { status: 429 });
   const body: unknown = await request.json().catch(() => null);
   const result = await searchPropertiesTool(body);
-  return result.ok ? Response.json(result) : Response.json({ error: result.error }, { status: 400 });
+  if (result.ok) return Response.json(result);
+  const backendFailure = result.error.startsWith("Property search failed:");
+  return Response.json({ error: result.error }, { status: backendFailure ? 500 : 400 });
 }

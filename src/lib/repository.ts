@@ -47,8 +47,12 @@ function memoryRepository(): PropertyRepository {
 function supabaseRepository(client: SupabaseClient): PropertyRepository {
   return {
     async listProperties() {
-      const { data, error } = await client.from("properties").select("*").order("monthly_rent_usd");
-      if (error) throw new Error(`Could not load properties: ${error.message}`);
+      const { data, error, count } = await client.from("properties").select("*", { count: "exact" }).order("monthly_rent_usd");
+      if (error) {
+        console.error("HOVA Supabase properties query failed", { code: error.code, message: error.message });
+        throw new Error(`Could not load properties from Supabase: ${error.message}`);
+      }
+      console.info("HOVA Supabase properties loaded", { repository: "supabase", rowCount: count, returnedRows: data?.length ?? 0 });
       return (data ?? []) as Property[];
     },
     async getProperty(id) {
@@ -74,15 +78,35 @@ function supabaseRepository(client: SupabaseClient): PropertyRepository {
   };
 }
 
+function assertServerSupabaseCredential(key: string): void {
+  if (key.startsWith("sb_publishable_")) {
+    throw new Error("Invalid SUPABASE_SERVICE_ROLE_KEY: the configured value is a publishable key. With row-level security enabled, it cannot read these properties. Replace it with a Supabase project secret key (sb_secret_...) or a legacy service_role JWT. No credential values are logged.");
+  }
+  if (key.startsWith("sb_secret_")) return;
+  try {
+    const parts = key.split(".");
+    if (parts.length === 3) {
+      const claims = JSON.parse(Buffer.from(parts[1]!, "base64url").toString("utf8")) as { role?: unknown };
+      if (claims.role === "service_role") return;
+    }
+  } catch {
+    // The validation error below intentionally does not include the supplied value.
+  }
+  throw new Error("Invalid SUPABASE_SERVICE_ROLE_KEY: expected a Supabase secret key or legacy service_role JWT. No credential values are logged.");
+}
+
 let cached: PropertyRepository | undefined;
 export function getRepository(): PropertyRepository {
   if (cached) return cached;
   if (env.SUPABASE_URL && env.SUPABASE_SERVICE_ROLE_KEY) {
+    console.info("HOVA repository selected", { repository: "supabase" });
+    assertServerSupabaseCredential(env.SUPABASE_SERVICE_ROLE_KEY);
     const client = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
     cached = supabaseRepository(client);
   } else {
+    console.warn("HOVA repository selected", { repository: "in-memory", reason: "Supabase URL or service-role key is missing" });
     cached = memoryRepository();
   }
   return cached;

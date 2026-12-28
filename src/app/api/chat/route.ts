@@ -36,6 +36,16 @@ export async function POST(request: Request) {
   // Never replay client-supplied assistant/tool parts; those could be forged property facts.
   const parsedMessages = validatedHistory.data.map((message, index) => ({ id: message.id ?? `user-${index}`, role: "user" as const, parts: message.parts } satisfies UIMessage));
   const openrouter = createOpenRouter({ apiKey: env.OPENROUTER_API_KEY });
+  let searchUsed = false;
+  const allAvailableIntent = /\b(all|every)\b.*\b(available|rental|rentals|houses|homes)\b|\b(show|list|browse)\s+(all|every)\b/i.test(latestText);
+  const searchOnce = async (input: unknown) => {
+    if (searchUsed) {
+      console.warn("HOVA blocked repeated search_properties call in one user turn");
+      return { ok: false as const, error: "You already searched once for this user message. Use the existing search results to answer now; do not search again." };
+    }
+    searchUsed = true;
+    return searchPropertiesTool(allAvailableIntent ? { limit: 100, mustHaves: [] } : input);
+  };
   const result = streamText({
     model: openrouter(env.MODEL, { extraBody: { models: [env.MODEL, env.FALLBACK_MODEL] } }),
     instructions: buildAgentPrompt(),
@@ -43,7 +53,7 @@ export async function POST(request: Request) {
     stopWhen: isStepCount(5),
     maxRetries: 1,
     tools: {
-      search_properties: tool({ description: "Search and rank available rental properties. Filter must-haves and disclose relaxed alternatives.", inputSchema: searchPropertiesInput, execute: searchPropertiesTool }),
+      search_properties: tool({ description: "Search available rental properties once. For requests to show all available houses, set limit to 100. Return closest alternatives with unmet criteria when exact matches do not exist.", inputSchema: searchPropertiesInput, execute: searchOnce }),
       get_property_details: tool({ description: "Fetch a property's exact database record and location.", inputSchema: getPropertyDetailsInput, execute: getPropertyDetailsTool }),
       compare_properties: tool({ description: "Compare two to four property database records side by side.", inputSchema: comparePropertiesInput, execute: comparePropertiesTool }),
       check_availability: tool({ description: "Read the latest status of a property before discussing a viewing.", inputSchema: checkAvailabilityInput, execute: checkAvailabilityTool }),

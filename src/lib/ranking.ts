@@ -24,7 +24,7 @@ export interface RankedProperty {
 
 function checksFor(p: Property, c: SearchCriteria): Record<Criterion, boolean | undefined> {
   return {
-    neighbourhood: c.neighbourhood ? p.neighbourhood.toLowerCase() === c.neighbourhood.toLowerCase() : undefined,
+      neighbourhood: c.neighbourhood ? p.neighbourhood.trim().toLocaleLowerCase() === c.neighbourhood.trim().toLocaleLowerCase() : undefined,
     price: (c.minRent !== undefined && p.monthly_rent_usd < c.minRent) || (c.maxRent !== undefined && p.monthly_rent_usd > c.maxRent) ? false : (c.minRent !== undefined || c.maxRent !== undefined ? true : undefined),
     bedrooms: c.bedrooms !== undefined ? p.bedrooms === c.bedrooms : undefined,
     furnished: c.furnished !== undefined ? p.furnished === c.furnished : undefined,
@@ -53,22 +53,22 @@ function preferenceScore(p: Property, c: SearchCriteria, checks: Record<Criterio
 }
 
 export function rankProperties(properties: Property[], criteria: SearchCriteria): RankedProperty[] {
-  const must = criteria.mustHaves ?? [];
   const candidates = properties.filter((p) => p.status === "available");
   const scored = candidates.map((property) => {
     const checks = checksFor(property, criteria);
     const matched = (Object.keys(checks) as Criterion[]).filter((key) => checks[key] === true).map((key) => label(key, criteria));
     const unmet = (Object.keys(checks) as Criterion[]).filter((key) => checks[key] === false).map((key) => label(key, criteria));
-    const unmetMust = must.filter((key) => checks[key] === false);
-    return { property, checks, matched, unmet, unmetMust, score: preferenceScore(property, criteria, checks) };
+    const dateUnmet = criteria.moveInDate !== undefined && property.available_from > criteria.moveInDate;
+    if (dateUnmet) unmet.push(`available by ${criteria.moveInDate}`);
+    return { property, checks, matched, unmet, score: preferenceScore(property, criteria, checks) };
   });
-  const exact = scored.filter((row) => row.unmetMust.length === 0);
-  const useAlternatives = exact.length === 0 && must.length > 0;
-  const pool = useAlternatives ? scored.filter((row) => row.unmetMust.length === Math.min(...scored.map((item) => item.unmetMust.length))) : exact;
-  const relaxed = useAlternatives ? [...new Set(pool.flatMap((row) => row.unmetMust.map((key) => label(key, criteria))))] : [];
+  const exact = scored.filter((row) => row.unmet.length === 0);
+  const useAlternatives = exact.length === 0 && scored.length > 0;
+  const pool = useAlternatives ? scored.filter((row) => row.unmet.length === Math.min(...scored.map((item) => item.unmet.length))) : exact;
+  const relaxed = useAlternatives ? [...new Set(pool.flatMap((row) => row.unmet))] : [];
   return pool.sort((a, b) => b.score - a.score || a.property.monthly_rent_usd - b.property.monthly_rent_usd)
-    .slice(0, Math.min(20, Math.max(1, criteria.limit ?? 8)))
-    .map(({ property, score, matched, unmet, unmetMust }) => ({
-      property, score, matched, unmet, relaxedCriteria: unmetMust.map((key) => label(key, criteria)), isExactMatch: unmetMust.length === 0 && !useAlternatives,
+    .slice(0, Math.min(100, Math.max(1, criteria.limit ?? 8)))
+    .map(({ property, score, matched, unmet }) => ({
+      property, score, matched, unmet, relaxedCriteria: useAlternatives ? unmet : [], isExactMatch: unmet.length === 0 && !useAlternatives,
     })).map((row) => ({ ...row, relaxedCriteria: useAlternatives ? relaxed : [] }));
 }
