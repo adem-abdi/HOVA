@@ -9,6 +9,7 @@ import { ArrowRight, BedDouble, Check, ClipboardList, MapPin, MessageCircle, Sea
 import type { Property } from "@/lib/domain";
 import { detectLanguage, t, translateCriterion, translateError, type Language } from "@/lib/dictionary";
 import { isCompareFirstTwoRequest } from "@/lib/search-intent";
+import { formatFutureAvailability } from "@/lib/presentation";
 
 type Ranked = { property: Property; matched: string[]; unmet: string[]; isExactMatch: boolean; relaxedCriteria: string[]; score: number; priceTie: boolean; sortBy: "match" | "price_asc" | "price_desc" };
 type Payload = { ok?: boolean; data?: unknown; error?: string };
@@ -36,16 +37,17 @@ function previousSearchIds(messages: UIMessage[]): string[] {
 function PropertyCard({ item, selected, onToggle, language }: { item: Ranked; selected: boolean; onToggle: () => void; language: Language }) {
   const p = item.property;
   const water = p.water_reliability === "reliable" ? t(language,"reliableWater") : p.water_reliability === "intermittent" ? t(language,"intermittentWater") : t(language,"unknownWater");
+  const futureAvailability = formatFutureAvailability(p.available_from, language);
   return <article className="property-card">
     <Link className="card-image" href={`/properties/${p.id}`}><Image src={p.images[0] ?? "/images/property-placeholder.svg"} width={1200} height={800} unoptimized alt={t(language,"homeImageAlt")}/><span className="demo-badge">{t(language,"demo")}</span></Link>
     <div className="card-content"><div className="card-title-row"><div><h3>{p.title}</h3><p className="location"><MapPin size={14}/>{p.neighbourhood} · {t(language,"approximate")}</p></div><strong className="rent">${p.monthly_rent_usd}<small>{t(language,"monthly")}</small></strong></div>
       <div className="facts"><span><BedDouble size={15}/>{p.bedrooms} {t(language,"beds")}</span><span>{p.bathrooms} {t(language,"baths")}</span><span>{p.furnished ? t(language,"furnished") : t(language,"unfurnished")}</span><span>{p.parking ? t(language,"parking") : t(language,"noParking")}</span><span><Waves size={15}/>{water}</span></div>
-      <p className="criteria">{t(language,"availableFrom")} {p.available_from}</p><p className="detail-description">{p.description}</p>
+      {futureAvailability && <p className="criteria">{t(language,"availableFrom")} {futureAvailability}</p>}
       <p className="match-note">{item.isExactMatch ? t(language,"match") : t(language,"alternative")}</p>
       {!!item.matched.length && <p className="criteria">{t(language,"matches")}: {item.matched.map((x)=>translateCriterion(x,language)).join(" · ")}</p>}
       {!!item.unmet.length && <p className="criteria muted">{t(language,"doesntMatch")}: {item.unmet.map((x)=>translateCriterion(x,language)).join(" · ")}</p>}
       {!!item.relaxedCriteria.length && <p className="criteria relaxed">{t(language,"relaxed")}: {item.relaxedCriteria.map((x)=>translateCriterion(x,language)).join(" · ")}</p>}
-      <div className="card-footer"><span className={`verify ${p.verification_status}`}><ShieldCheck size={14}/>{p.verification_status === "verified" ? t(language,"verified") : t(language,"unverified")}</span><label className="compare-check"><input type="checkbox" checked={selected} onChange={onToggle}/> {t(language,"compare")}</label></div>
+      <div className="card-footer">{p.verification_status === "verified" ? <span className="verify"><ShieldCheck size={14}/>{t(language,"verified")}</span> : <span /> }<label className="compare-check"><input type="checkbox" checked={selected} onChange={onToggle}/> {t(language,"compare")}</label></div>
     </div>
   </article>;
 }

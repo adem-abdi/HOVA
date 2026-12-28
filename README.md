@@ -47,3 +47,7 @@ Try an impossible budget to see alternatives clearly marked as not exact matches
 ## Roadmap
 
 Out of scope for this MVP: property sales, engineers/construction professional profiles, QR codes, payments, reservations, subscriptions, broker/owner portals, customer accounts, voice, multi-agent systems, and vector databases.
+
+## HOVA V2 progress
+
+Phase 1 is implemented on the `phase-1-clean-results` branch. Search results now use structured cards for price, title, neighbourhood, bedrooms and facilities; recommendation text is kept concise; raw IDs, field names, statuses and ISO dates are not presented in result cards; future availability is formatted for people; and the Somali Verified label is `La xaqiijiyay`. The existing rental approval flow remains unchanged.
