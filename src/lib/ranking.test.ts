@@ -13,7 +13,7 @@ describe("rankProperties", () => {
     expect(result.some((item) => ["rented", "reserved"].includes(item.property.status))).toBe(false);
   });
   it("labels alternatives and names each relaxed must-have", () => {
-    const result = rankProperties(seedProperties, { neighbourhood: "Jigjiga Yar", minPrice: 1000, maxPrice: 1200, bedrooms: 2, furnished: true, parking: true, reliableWater: true, mustHaves: ["price"] });
+    const result = rankProperties(seedProperties, { listingType: "rent", neighbourhood: "Jigjiga Yar", minPrice: 1000, maxPrice: 1200, bedrooms: 2, furnished: true, parking: true, reliableWater: true, mustHaves: ["price"] });
     expect(result.length).toBeGreaterThan(0);
     expect(result.every((item) => !item.isExactMatch && item.relaxedCriteria.length > 0)).toBe(true);
     expect(result[0]?.relaxedCriteria).toContain("monthly rent $1000–$1200");
@@ -24,7 +24,8 @@ describe("rankProperties", () => {
   it("returns closest labelled alternatives when preferences have no exact match even without mustHaves", () => {
     const result = rankProperties(seedProperties, { listingType: "rent", neighbourhood: "Jigjiga Yar", minPrice: 1000, maxPrice: 1200, bedrooms: 2, furnished: true, parking: true, reliableWater: true });
     expect(result.length).toBeGreaterThan(0);
-    expect(result.every((item) => !item.isExactMatch && item.unmet.includes("monthly rent $1000–$1200"))).toBe(true);
+    expect(result.every((item) => !item.isExactMatch && item.unmet.length > 0)).toBe(true);
+    expect(result.some((item) => item.unmet.includes("monthly rent $1000–$1200"))).toBe(true);
   });
   it("separates sale listings and filters property type", () => {
     const result = rankProperties(seedProperties, { listingType: "sale", propertyType: "apartment" });

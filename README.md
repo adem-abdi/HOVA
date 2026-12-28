@@ -2,7 +2,7 @@
 
 HOVA is a mobile-first real estate search demo for Hargeisa, Somaliland. It helps renters and buyers describe what they need, searches and ranks houses, apartments, and offices, compares results, checks current availability, and prepares a viewing request that is created only after the customer confirms in the form.
 
-> **Demo data:** All 25 seeded homes are fictional. Neighbourhood-level coordinates are approximate, and the included illustration is a local placeholder. The listings are not real offers of accommodation.
+> **Demo data:** The seeded catalog contains fictional rental homes, 25 sale properties, and 25 office listings. Neighbourhood-level coordinates are approximate, and the included illustration is a local placeholder. The listings are not real offers of accommodation.
 
 ## Requirements
 
@@ -14,7 +14,7 @@ HOVA is a mobile-first real estate search demo for Hargeisa, Somaliland. It help
 
 1. Copy `.env.example` to `.env.local`.
 2. Configure live AI chat in `.env.local` using the provider-neutral settings below. Without `AI_API_KEY`, manual filtering still works.
-3. To use Supabase, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the project URL and a **server-side secret/service-role key** (never a publishable/anon key), then run `supabase/schema.sql` in a fresh project and load `supabase/seed.sql`. For an existing Phase 1 database, run `supabase/migrations/20261228_phase2_listings.sql` first; it copies the old rent values into `price_usd`, preserves the existing rows, and does not drop the table. If either Supabase value is absent, the server uses a seeded in-memory repository.
+3. To use Supabase, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the project URL and a **server-side secret/service-role key** (never a publishable/anon key), then run `supabase/schema.sql` in a fresh project and load `supabase/seed.sql`. For an existing Phase 1 database, run `supabase/migrations/20261228_phase2_listings.sql` followed by `supabase/migrations/20261228_phase2_demo_catalog.sql`; the migrations preserve existing rows and add the expanded fictional catalog without dropping the table. If either Supabase value is absent, the server uses a seeded in-memory repository.
 4. Set a strong `ADMIN_PASSWORD` and a random `SESSION_SECRET` of at least 32 characters to enable staff sign-in at `/admin`.
 5. Optionally set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` for the embedded map. The “Open in Google Maps” link works without this key.
 6. Run `npm install`, `npm run dev`, then open `http://localhost:3000`.

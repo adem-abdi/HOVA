@@ -34,6 +34,23 @@ function listing(id: string, title: string, neighbourhood: Property["neighbourho
   };
 }
 
+const demoNeighbourhoods: Property["neighbourhood"][] = ["Jigjiga Yar", "Shacabka", "26 June", "Ahmed Dhagah", "Ibrahim Koodbuur", "New Hargeisa"];
+const saleDemoListings = Array.from({ length: 25 }, (_, index) => {
+  const n = index + 1;
+  const apartment = n % 2 === 0;
+  return listing(`hova-sale-${String(n).padStart(3, "0")}`, `Fictional ${apartment ? "apartment" : "house"} for sale ${String(n).padStart(2, "0")}`, demoNeighbourhoods[index % demoNeighbourhoods.length]!, 42000 + n * 4500, apartment ? 2 : 3, {
+    listing_type: "sale", property_type: apartment ? "apartment" : "house", size_sqm: 105 + n * 6,
+    bathrooms: n % 3 === 0 ? 2 : 1, furnished: n % 3 === 0, parking: true, water_reliability: "reliable", available_from: "2027-01-01",
+  });
+});
+const officeDemoListings = Array.from({ length: 25 }, (_, index) => {
+  const n = index + 1;
+  return listing(`hova-office-${String(n).padStart(3, "0")}`, `Fictional office workspace ${String(n).padStart(2, "0")}`, demoNeighbourhoods[index % demoNeighbourhoods.length]!, 450 + n * 35, 0, {
+    property_type: "office", size_sqm: 40 + n * 8, bathrooms: 1 + (n % 2), furnished: false, parking: n % 4 !== 0,
+    water_reliability: n % 5 === 0 ? "intermittent" : "reliable", verification_status: n % 7 === 0 ? "unverified" : "verified",
+  });
+});
+
 export const seedProperties: Property[] = [
   listing("hova-001", "Quiet furnished family home", "Jigjiga Yar", 480, 2, { furnished: true, parking: true, water_reliability: "reliable", available_from: "2027-01-10", description: "Fictional demo listing with furnished rooms, gated parking and reliable water." }),
   listing("hova-002", "Bright courtyard house", "Jigjiga Yar", 550, 2, { furnished: true, parking: true, water_reliability: "reliable", bathrooms: 2, available_from: "2027-01-12" }),
@@ -71,4 +88,6 @@ export const seedProperties: Property[] = [
   listing("hova-s04", "Modern Shacabka apartment for sale", "Shacabka", 72000, 3, { listing_type: "sale", property_type: "apartment", size_sqm: 145, furnished: false, parking: true, water_reliability: "reliable", available_from: "2026-12-01" }),
   listing("hova-s05", "Main road office building", "26 June", 150000, 0, { listing_type: "sale", property_type: "office", size_sqm: 260, parking: true, water_reliability: "reliable", available_from: "2026-12-01" }),
   listing("hova-s06", "Small office investment unit", "Ibrahim Koodbuur", 68000, 0, { listing_type: "sale", property_type: "office", size_sqm: 95, parking: true, water_reliability: "reliable", available_from: "2026-12-01" }),
+  ...saleDemoListings,
+  ...officeDemoListings,
 ];
