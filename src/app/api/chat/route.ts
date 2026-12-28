@@ -56,11 +56,11 @@ export async function POST(request: Request) {
     stopWhen: isStepCount(5),
     maxRetries: 1,
     tools: {
-      search_properties: tool({ description: "Search available rental properties once. Set sortBy to match, price_asc, or price_desc as requested. Use limit 1 for a singular price question, limit 3 for plural, and limit 100 to list all. Return closest alternatives with unmet criteria when exact matches do not exist.", inputSchema: searchPropertiesInput, execute: searchOnce }),
+      search_properties: tool({ description: "Search available rent or sale properties once. Filter by listing type (rent or sale), house/apartment/office type, price, and office size in square metres; bedrooms do not filter offices. Set sortBy to match, price_asc, or price_desc as requested. Use limit 1 for a singular price question, limit 3 for plural, and limit 100 to list all. Return closest alternatives with unmet criteria when exact matches do not exist.", inputSchema: searchPropertiesInput, execute: searchOnce }),
       get_property_details: tool({ description: "Fetch a property's exact database record and location.", inputSchema: getPropertyDetailsInput, execute: getPropertyDetailsTool }),
       compare_properties: tool({ description: "Compare two to four property database records side by side.", inputSchema: comparePropertiesInput, execute: comparePropertiesTool }),
       check_availability: tool({ description: "Read the latest status of a property before discussing a viewing.", inputSchema: checkAvailabilityInput, execute: checkAvailabilityTool }),
-      prepare_viewing_request: tool({ description: "Prepare a viewing-request draft and open the human confirmation form; this never writes a request.", inputSchema: prepareViewingRequestInput, execute: prepareViewingRequestTool }),
+      prepare_viewing_request: tool({ description: "Prepare a rental or buyer viewing-request draft and open the human confirmation form; this never writes a request and does not process payment.", inputSchema: prepareViewingRequestInput, execute: prepareViewingRequestTool }),
     },
     onError: () => console.error("HOVA model stream failed"),
   });

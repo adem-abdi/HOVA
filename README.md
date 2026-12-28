@@ -1,6 +1,6 @@
 # HOVA MVP
 
-HOVA is a mobile-first real estate search demo for Hargeisa, Somaliland. It helps renters describe what they need, searches and ranks rental homes, compares results, checks current availability, and prepares a viewing request that is created only after the customer confirms in the form.
+HOVA is a mobile-first real estate search demo for Hargeisa, Somaliland. It helps renters and buyers describe what they need, searches and ranks houses, apartments, and offices, compares results, checks current availability, and prepares a viewing request that is created only after the customer confirms in the form.
 
 > **Demo data:** All 25 seeded homes are fictional. Neighbourhood-level coordinates are approximate, and the included illustration is a local placeholder. The listings are not real offers of accommodation.
 
@@ -14,7 +14,7 @@ HOVA is a mobile-first real estate search demo for Hargeisa, Somaliland. It help
 
 1. Copy `.env.example` to `.env.local`.
 2. Configure live AI chat in `.env.local` using the provider-neutral settings below. Without `AI_API_KEY`, manual filtering still works.
-3. To use Supabase, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the project URL and a **server-side secret/service-role key** (never a publishable/anon key), then run `supabase/schema.sql` in the Supabase SQL editor and load the demo seed from `supabase/seed.sql`. If either Supabase value is absent, the server uses a seeded in-memory repository. A publishable/anon key is rejected explicitly because RLS can otherwise hide rows and make searches look empty.
+3. To use Supabase, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the project URL and a **server-side secret/service-role key** (never a publishable/anon key), then run `supabase/schema.sql` in a fresh project and load `supabase/seed.sql`. For an existing Phase 1 database, run `supabase/migrations/20261228_phase2_listings.sql` first; it copies the old rent values into `price_usd`, preserves the existing rows, and does not drop the table. If either Supabase value is absent, the server uses a seeded in-memory repository.
 4. Set a strong `ADMIN_PASSWORD` and a random `SESSION_SECRET` of at least 32 characters to enable staff sign-in at `/admin`.
 5. Optionally set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` for the embedded map. The “Open in Google Maps” link works without this key.
 6. Run `npm install`, `npm run dev`, then open `http://localhost:3000`.
@@ -36,7 +36,7 @@ HOVA uses the matching official AI SDK provider package through one shared facto
 
 ## Demo scenario
 
-Enter: “I'm currently living in Germany and arriving in Hargeisa on 15 January 2027. I need a furnished two-bedroom house near Jigjiga Yar, $400 to $600 per month, with parking and reliable water.” Compare two or more results. Then ask to request a viewing. A draft confirmation card appears; no request is saved until the customer supplies their name/phone and presses **Confirm request**. The form sends contact details only to `/api/viewing-requests`; the model never receives them. The request remains `pending` until staff changes it in `/admin`.
+Enter: “I'm currently living in Germany and arriving in Hargeisa on 15 January 2027. I need a furnished two-bedroom house near Jigjiga Yar, $400 to $600 per month, with parking and reliable water.” Compare two or more results. You can also ask for apartments or offices, search by sale price, or filter offices by square metres. Then ask to request a viewing; the same confirmation flow supports renters and buyers. No request is saved until the customer supplies their name/phone and presses **Confirm request**. The form sends contact details only to `/api/viewing-requests`; the model never receives them. The request remains `pending` until staff changes it in `/admin`.
 
 Try an impossible budget to see alternatives clearly marked as not exact matches, or search for an unavailable listing to confirm it cannot be requested. Manual search uses the same deterministic ranking code as the agent.
 
@@ -59,8 +59,8 @@ Try an impossible budget to see alternatives clearly marked as not exact matches
 
 ## Roadmap
 
-Out of scope for this MVP: property sales, engineers/construction professional profiles, QR codes, payments, reservations, subscriptions, broker/owner portals, customer accounts, voice, multi-agent systems, and vector databases.
+Out of scope for this MVP: engineers/construction professional profiles, QR codes, payments, reservations, subscriptions, broker/owner portals, customer accounts, voice, multi-agent systems, and vector databases.
 
 ## HOVA V2 progress
 
-Phase 1 is implemented on the `phase-1-clean-results` branch. Search results now use structured cards for price, title, neighbourhood, bedrooms and facilities; recommendation text is kept concise; raw IDs, field names, statuses and ISO dates are not presented in result cards; future availability is formatted for people; and the Somali Verified label is `La xaqiijiyay`. The existing rental approval flow remains unchanged.
+Phase 1 is implemented on the `phase-1-clean-results` branch. Phase 2 adds `listing_type` (`rent`/`sale`), `property_type` (`house`/`apartment`/`office`), `price_usd`, office `size_sqm`, deterministic rent/sale-separated ranking, sale-price search, and buyer viewing requests. The non-destructive migration preserves existing rows, while fresh setup uses the final schema and expanded fictional seed. Search results still use structured cards, raw IDs and database fields are not presented to users, and the Somali Verified label remains `La xaqiijiyay`.

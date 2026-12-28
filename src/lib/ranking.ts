@@ -1,11 +1,15 @@
 import type { Property } from "@/lib/domain";
 
-export type Criterion = "neighbourhood" | "price" | "bedrooms" | "furnished" | "parking" | "reliableWater";
+export type Criterion = "listingType" | "propertyType" | "neighbourhood" | "price" | "bedrooms" | "size" | "furnished" | "parking" | "reliableWater";
 export interface SearchCriteria {
+  listingType?: Property["listing_type"];
+  propertyType?: Property["property_type"];
   neighbourhood?: string;
-  minRent?: number;
-  maxRent?: number;
+  minPrice?: number;
+  maxPrice?: number;
   bedrooms?: number;
+  minSizeSqm?: number;
+  maxSizeSqm?: number;
   furnished?: boolean;
   parking?: boolean;
   reliableWater?: boolean;
@@ -26,29 +30,38 @@ export interface RankedProperty {
 }
 
 function checksFor(p: Property, c: SearchCriteria): Record<Criterion, boolean | undefined> {
+  const isOffice = p.property_type === "office";
   return {
-      neighbourhood: c.neighbourhood ? p.neighbourhood.trim().toLocaleLowerCase() === c.neighbourhood.trim().toLocaleLowerCase() : undefined,
-    price: (c.minRent !== undefined && p.monthly_rent_usd < c.minRent) || (c.maxRent !== undefined && p.monthly_rent_usd > c.maxRent) ? false : (c.minRent !== undefined || c.maxRent !== undefined ? true : undefined),
-    bedrooms: c.bedrooms !== undefined ? p.bedrooms === c.bedrooms : undefined,
+    listingType: c.listingType ? p.listing_type === c.listingType : undefined,
+    propertyType: c.propertyType ? p.property_type === c.propertyType : undefined,
+    neighbourhood: c.neighbourhood ? p.neighbourhood.trim().toLocaleLowerCase() === c.neighbourhood.trim().toLocaleLowerCase() : undefined,
+    price: (c.minPrice !== undefined && p.price_usd < c.minPrice) || (c.maxPrice !== undefined && p.price_usd > c.maxPrice) ? false : (c.minPrice !== undefined || c.maxPrice !== undefined ? true : undefined),
+    bedrooms: c.bedrooms !== undefined && !isOffice ? p.bedrooms === c.bedrooms : undefined,
+    size: (c.minSizeSqm !== undefined && (p.size_sqm ?? 0) < c.minSizeSqm) || (c.maxSizeSqm !== undefined && (p.size_sqm ?? 0) > c.maxSizeSqm) ? false : (c.minSizeSqm !== undefined || c.maxSizeSqm !== undefined ? true : undefined),
     furnished: c.furnished !== undefined ? p.furnished === c.furnished : undefined,
     parking: c.parking !== undefined ? p.parking === c.parking : undefined,
     reliableWater: c.reliableWater !== undefined ? p.water_reliability === "reliable" : undefined,
   };
 }
+
 function label(criterion: Criterion, c: SearchCriteria): string {
   switch (criterion) {
+    case "listingType": return c.listingType === "sale" ? "for sale" : "for rent";
+    case "propertyType": return c.propertyType ?? "property type";
     case "neighbourhood": return `in ${c.neighbourhood}`;
-    case "price": return `monthly rent $${c.minRent ?? 0}–$${c.maxRent ?? "any"}`;
+    case "price": return `${c.listingType === "sale" ? "price" : "monthly rent"} $${c.minPrice ?? 0}–$${c.maxPrice ?? "any"}`;
     case "bedrooms": return `${c.bedrooms} bedroom${c.bedrooms === 1 ? "" : "s"}`;
+    case "size": return `${c.minSizeSqm ?? 0}–${c.maxSizeSqm ?? "any"} square metres`;
     case "furnished": return c.furnished ? "furnished" : "unfurnished";
     case "parking": return "parking";
     case "reliableWater": return "reliable water";
   }
 }
+
 function preferenceScore(p: Property, c: SearchCriteria, checks: Record<Criterion, boolean | undefined>): number {
   let score = 0;
   for (const key of Object.keys(checks) as Criterion[]) {
-    if (checks[key] === true) score += key === "neighbourhood" ? 5 : key === "price" ? 5 : 3;
+    if (checks[key] === true) score += key === "neighbourhood" || key === "price" ? 5 : 3;
   }
   if (c.moveInDate) score += p.available_from <= c.moveInDate ? 1 : 0;
   if (p.verification_status === "verified") score += 1;
@@ -71,20 +84,17 @@ export function rankProperties(properties: Property[], criteria: SearchCriteria)
   const relaxed = useAlternatives ? [...new Set(pool.flatMap((row) => row.unmet))] : [];
   const sortBy = criteria.sortBy ?? "match";
   const ordered = pool.sort((a, b) => sortBy === "price_asc"
-    ? a.property.monthly_rent_usd - b.property.monthly_rent_usd || b.score - a.score
+    ? a.property.price_usd - b.property.price_usd || b.score - a.score
     : sortBy === "price_desc"
-      ? b.property.monthly_rent_usd - a.property.monthly_rent_usd || b.score - a.score
-      : b.score - a.score || a.property.monthly_rent_usd - b.property.monthly_rent_usd);
+      ? b.property.price_usd - a.property.price_usd || b.score - a.score
+      : b.score - a.score || a.property.price_usd - b.property.price_usd);
   const requestedLimit = Math.min(100, Math.max(1, criteria.limit ?? 8));
   let resultCount = Math.min(requestedLimit, ordered.length);
-  const tiePrice = sortBy === "price_asc" ? ordered[0]?.property.monthly_rent_usd : sortBy === "price_desc" ? ordered[0]?.property.monthly_rent_usd : undefined;
-  if (requestedLimit === 1 && tiePrice !== undefined) while (resultCount < ordered.length && ordered[resultCount - 1]?.property.monthly_rent_usd === ordered[resultCount]?.property.monthly_rent_usd) resultCount++;
-  const tiedAtBestPrice = tiePrice !== undefined && ordered.filter((row) => row.property.monthly_rent_usd === tiePrice).length > 1;
-  return ordered
-    .slice(0, resultCount)
-    .map(({ property, score, matched, unmet }) => ({
-      property, score, matched, unmet, relaxedCriteria: useAlternatives ? unmet : [], isExactMatch: unmet.length === 0 && !useAlternatives,
-      priceTie: tiedAtBestPrice && property.monthly_rent_usd === tiePrice,
-      sortBy,
-    })).map((row) => ({ ...row, relaxedCriteria: useAlternatives ? relaxed : [] }));
+  const tiePrice = sortBy === "price_asc" ? ordered[0]?.property.price_usd : sortBy === "price_desc" ? ordered[0]?.property.price_usd : undefined;
+  if (requestedLimit === 1 && tiePrice !== undefined) while (resultCount < ordered.length && ordered[resultCount - 1]?.property.price_usd === ordered[resultCount]?.property.price_usd) resultCount++;
+  const tiedAtBestPrice = tiePrice !== undefined && ordered.filter((row) => row.property.price_usd === tiePrice).length > 1;
+  return ordered.slice(0, resultCount).map(({ property, score, matched, unmet }) => ({
+    property, score, matched, unmet, relaxedCriteria: useAlternatives ? relaxed : [], isExactMatch: unmet.length === 0 && !useAlternatives,
+    priceTie: tiedAtBestPrice && property.price_usd === tiePrice, sortBy,
+  }));
 }

@@ -47,7 +47,7 @@ function memoryRepository(): PropertyRepository {
 function supabaseRepository(client: SupabaseClient): PropertyRepository {
   return {
     async listProperties() {
-      const { data, error, count } = await client.from("properties").select("*", { count: "exact" }).order("monthly_rent_usd");
+      const { data, error, count } = await client.from("properties").select("*", { count: "exact" }).order("price_usd");
       if (error) {
         console.error("HOVA Supabase properties query failed", { code: error.code, message: error.message });
         throw new Error(`Could not load properties from Supabase: ${error.message}`);
