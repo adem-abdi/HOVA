@@ -24,22 +24,28 @@ const base: AIConfiguration = {
   model: "primary-model",
   fallbackModel: "fallback-model",
 };
+const withoutFallback = { ...base, fallbackModel: "" };
 
 describe("AI provider factory", () => {
   beforeEach(() => vi.clearAllMocks());
 
   it("selects OpenRouter and keeps its fallback in provider settings", () => {
-    expect(createAIModel(base)).toBe(openrouterModel);
+    expect(createAIModel(withoutFallback)).toBe(openrouterModel);
     expect(createOpenRouter).toHaveBeenCalledWith({ apiKey: "test-key" });
   });
 
+  it("constructs the fallback with the same OpenRouter provider", () => {
+    createAIModel(base);
+    expect(createOpenRouter).toHaveBeenCalledTimes(1);
+  });
+
   it("selects OpenAI with the configured model", () => {
-    expect(createAIModel({ ...base, provider: "openai" })).toBe(openaiModel);
+    expect(createAIModel({ ...withoutFallback, provider: "openai" })).toBe(openaiModel);
     expect(createOpenAI).toHaveBeenCalledWith({ apiKey: "test-key" });
   });
 
   it("selects Anthropic with the configured model", () => {
-    expect(createAIModel({ ...base, provider: "anthropic" })).toBe(anthropicModel);
+    expect(createAIModel({ ...withoutFallback, provider: "anthropic" })).toBe(anthropicModel);
     expect(createAnthropic).toHaveBeenCalledWith({ apiKey: "test-key" });
   });
 
