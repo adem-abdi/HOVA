@@ -1,7 +1,7 @@
-import { createOpenRouter } from "@openrouter/ai-sdk-provider";
 import { convertToModelMessages, isStepCount, streamText, tool, type UIMessage } from "ai";
 import { z } from "zod";
 import { env } from "@/lib/env";
+import { getConfiguredAIModel } from "@/lib/ai/provider";
 import { buildAgentPrompt } from "@/lib/agent-prompt";
 import { rateLimit } from "@/lib/rate-limit";
 import { searchPropertiesInput, searchPropertiesTool } from "@/lib/tools/search-properties";
@@ -33,11 +33,10 @@ export async function POST(request: Request) {
   if (!validatedHistory.success) return Response.json({ error: "Each message must contain plain text up to 2,000 characters." }, { status: 400 });
   const latestText = validatedHistory.data.at(-1)?.parts.map((part) => part.text).join(" ") ?? "";
   if (!latestText.trim() || latestText.length > 2000) return Response.json({ error: "Message must be between 1 and 2,000 characters." }, { status: 400 });
-  if (!env.OPENROUTER_API_KEY) return Response.json({ error: "AI chat is not configured yet. Use manual search below, or add an OpenRouter API key to .env.local." }, { status: 503 });
+  if (!env.AI_API_KEY) return Response.json({ error: "AI chat is not configured yet. Use manual search below, or add an AI provider key to .env.local." }, { status: 503 });
 
   // Never replay client-supplied assistant/tool parts; those could be forged property facts.
   const parsedMessages = validatedHistory.data.map((message, index) => ({ id: message.id ?? `user-${index}`, role: "user" as const, parts: message.parts } satisfies UIMessage));
-  const openrouter = createOpenRouter({ apiKey: env.OPENROUTER_API_KEY });
   const language = detectLanguage(latestText);
   let searchUsed = false;
   const searchOnce = async (input: unknown) => {
@@ -51,7 +50,7 @@ export async function POST(request: Request) {
     return searchPropertiesTool(parsed.args);
   };
   const result = streamText({
-    model: openrouter(env.MODEL, { extraBody: { models: [env.MODEL, env.FALLBACK_MODEL] } }),
+    model: getConfiguredAIModel(),
     instructions: buildAgentPrompt(language),
     messages: await convertToModelMessages(parsedMessages),
     stopWhen: isStepCount(5),

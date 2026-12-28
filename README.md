@@ -8,18 +8,31 @@ HOVA is a mobile-first real estate search demo for Hargeisa, Somaliland. It help
 
 - Node.js 22.18 or newer (the AI SDK/OpenRouter dependencies may require recent Node 22 patches)
 - npm 11+
-- Optional: a Supabase project and OpenRouter API key
+- Optional: a Supabase project and AI provider API key
 
 ## Local setup
 
 1. Copy `.env.example` to `.env.local`.
-2. Set `OPENROUTER_API_KEY` for live AI chat. Without it, manual filtering still works.
+2. Configure live AI chat in `.env.local` using the provider-neutral settings below. Without `AI_API_KEY`, manual filtering still works.
 3. To use Supabase, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the project URL and a **server-side secret/service-role key** (never a publishable/anon key), then run `supabase/schema.sql` in the Supabase SQL editor and load the demo seed from `supabase/seed.sql`. If either Supabase value is absent, the server uses a seeded in-memory repository. A publishable/anon key is rejected explicitly because RLS can otherwise hide rows and make searches look empty.
 4. Set a strong `ADMIN_PASSWORD` and a random `SESSION_SECRET` of at least 32 characters to enable staff sign-in at `/admin`.
 5. Optionally set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` for the embedded map. The “Open in Google Maps” link works without this key.
 6. Run `npm install`, `npm run dev`, then open `http://localhost:3000`.
 
 Environment variables are parsed with Zod on the server. Do not commit `.env.local` or expose the Supabase service-role key.
+
+### AI provider configuration
+
+AI provider selection is server-only and is read exclusively from `.env.local`:
+
+```dotenv
+AI_PROVIDER=openrouter   # openrouter | openai | anthropic
+AI_API_KEY=
+AI_MODEL=
+AI_FALLBACK_MODEL=       # optional, same provider
+```
+
+HOVA uses the matching official AI SDK provider package through one shared factory. If `AI_MODEL` is blank, the app uses a provider default: `nvidia/nemotron-3.5-super-vl:free` for OpenRouter, `gpt-4o-mini` for OpenAI, or `claude-3-5-haiku-latest` for Anthropic. `AI_FALLBACK_MODEL`, when set, is passed as a same-provider fallback configuration. Provider names are validated at startup, and provider keys never reach the browser.
 
 ## Demo scenario
 
