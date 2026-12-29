@@ -2,6 +2,23 @@ import type { Property } from "@/lib/domain";
 
 const created = "2026-12-20T09:00:00.000Z";
 const photo = "/images/property-placeholder.svg";
+const housePhotos = [1,2,3,4,5,6,7,8,9,10,11,13,14,15,16,19,20,21,22,23,25,26].map((number) => `/images/properties/property-${String(number).padStart(2, "0")}.webp`);
+const apartmentPhotos = ["/images/properties/property-12.webp", "/images/properties/property-24.webp"];
+
+function suppliedImages(property: Property): string[] {
+  const id = property.id;
+  const number = Number(id.match(/\d+$/)?.[0] ?? 1);
+  if (property.property_type === "office") {
+    const officeNumber = id.startsWith("hova-sale-") ? 1 + Math.floor((number - 1) / 2) : number;
+    return [`/images/office/office-${String(((officeNumber - 1) % 22) + 1).padStart(2, "0")}.webp`];
+  }
+  if (property.property_type === "apartment") {
+    const apartmentIndex = id.startsWith("hova-sale-") ? (Math.ceil(number / 2) - 1) % 2 : (number - 1) % 2;
+    return apartmentIndex === 0 ? [...apartmentPhotos] : [...apartmentPhotos].reverse();
+  }
+  const houseIndex = id.startsWith("hova-sale-") ? Math.floor((number - 1) / 2) : number - 1;
+  return [housePhotos[houseIndex % housePhotos.length]!];
+}
 
 type PropertyOptions = Partial<Omit<Property, "id" | "title" | "neighbourhood" | "price_usd" | "bedrooms">>;
 
@@ -90,4 +107,4 @@ export const seedProperties: Property[] = [
   listing("hova-s06", "Small office investment unit", "Ibrahim Koodbuur", 68000, 0, { listing_type: "sale", property_type: "office", size_sqm: 95, parking: true, water_reliability: "reliable", available_from: "2026-12-01" }),
   ...saleDemoListings,
   ...officeDemoListings,
-];
+].map((property) => ({ ...property, images: suppliedImages(property) }));

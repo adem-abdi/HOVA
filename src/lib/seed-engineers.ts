@@ -1,10 +1,17 @@
 import type { Engineer, EngineerProject } from "@/lib/domain";
 
 const photo = "/images/engineer-placeholder.svg";
-const projectImage = "/images/property-placeholder.svg";
+const houseProjectPhotos = [1,2,3,4,5,6,7,8,9,10,11,13,14,15,16,19,20,21,22,23,25,26].map((number) => `/images/properties/property-${String(number).padStart(2, "0")}.webp`);
+
+function projectImage(engineerId: string, projectId: string, type: EngineerProject["type"]): string {
+  const engineerNumber = Number(engineerId.match(/\d+/)?.[0] ?? 1);
+  const projectNumber = Number(projectId.match(/-p(\d+)$/)?.[1] ?? 1);
+  if (type === "commercial") return `/images/office/office-${String(((engineerNumber * 2 + projectNumber - 2) % 22) + 1).padStart(2, "0")}.webp`;
+  return houseProjectPhotos[(engineerNumber * 2 + projectNumber - 2) % houseProjectPhotos.length]!;
+}
 
 function project(engineer_id: string, id: string, title: string, type: EngineerProject["type"], description: string, year: number, location: string): EngineerProject {
-  return { id, engineer_id, title, type, description, year, location, images: [projectImage] };
+  return { id, engineer_id, title, type, description, year, location, images: [projectImage(engineer_id, id, type)] };
 }
 
 const initialEngineers: Engineer[] = [
@@ -51,4 +58,29 @@ const additionalEngineers: Engineer[] = additionalEngineerData.map(([id, name, s
   ],
 }));
 
-export const seedEngineers: Engineer[] = [...initialEngineers, ...additionalEngineers];
+const portraitByEngineer: Record<string, string> = {
+  "eng-001": "/images/engineers/engineer-02.webp",
+  "eng-002": "/images/engineers/engineer-01.webp",
+  "eng-003": "/images/engineers/engineer-07.webp",
+  "eng-004": "/images/engineers/engineer-03.webp",
+  "eng-005": "/images/engineers/engineer-09.webp",
+  "eng-006": "/images/engineers/engineer-04.webp",
+  "eng-007": "/images/engineers/engineer-11.webp",
+  "eng-008": "/images/engineers/engineer-05.webp",
+  "eng-009": "/images/engineers/engineer-12.webp",
+  "eng-010": "/images/engineers/engineer-06.webp",
+  "eng-011": "/images/engineers/engineer-08.webp",
+  "eng-012": "/images/engineers/engineer-19.webp",
+  "eng-013": "/images/engineers/engineer-10.webp",
+  "eng-015": "/images/engineers/engineer-13.webp",
+  "eng-017": "/images/engineers/engineer-14.webp",
+  "eng-020": "/images/engineers/engineer-15.webp",
+  "eng-022": "/images/engineers/engineer-16.webp",
+  "eng-024": "/images/engineers/engineer-17.webp",
+  "eng-026": "/images/engineers/engineer-18.webp",
+};
+
+export const seedEngineers: Engineer[] = [...initialEngineers, ...additionalEngineers].map((engineer) => ({
+  ...engineer,
+  photo: portraitByEngineer[engineer.id] ?? photo,
+}));

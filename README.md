@@ -1,8 +1,16 @@
 # HOVA MVP
 
-HOVA is a mobile-first real estate search demo for Hargeisa, Somaliland. It helps renters and buyers describe what they need, searches and ranks houses, apartments, and offices, compares results, checks current availability, and prepares a viewing request that is created only after the customer confirms in the form.
+HOVA is a bilingual (English and Somali), mobile-first property and engineer discovery demo for Hargeisa, Somaliland. The redesigned experience uses supplied property, office, and engineer photography; visitors can browse rent and sale listings, apply real server-side filters, inspect property galleries, and discover engineers and their example projects. Ask HOVA preserves the existing search, deterministic ranking, comparison, review, and approval flows.
 
-> **Demo data:** The seeded catalog contains fictional rental homes, 25 sale properties, and 25 office listings. Neighbourhood-level coordinates are approximate, and the included illustration is a local placeholder. The listings are not real offers of accommodation.
+> **Demo data:** Listings, engineer profiles, project histories, review counts, ratings, and availability are fictional demo data. Neighbourhood-level coordinates are approximate; listings are not real offers of accommodation. Property plans are not used as listing hero photos, and profiles without a supplied portrait display initials rather than a broken image.
+
+## Design and asset notes
+
+The visual system uses deep green (`#173F32`), off-white (`#F4F8F4`), ink (`#111814`), saffron only for rating stars, Outfit, rounded cards, and pill-shaped actions. The landing page, listings, detail pages, engineer directory, and profiles are available in English and Somali. The layout is designed for narrow phone screens and desktop widths.
+
+All property and engineer photos were supplied in the repository's source folders. The 22 office images in `public/images/office/` were supplied by the user and reused as-is after WebP optimization; no office images were generated. Image-source notes and Outfit attribution/license links are in [`public/fonts/ASSET-SOURCES.md`](public/fonts/ASSET-SOURCES.md). Outfit is served locally.
+
+For a Supabase-backed catalog, review [`supabase/seed-images.sql`](supabase/seed-images.sql) and its complete [`supabase/seed-images-map.md`](supabase/seed-images-map.md) companion before applying any photo paths. That SQL contains only idempotent `UPDATE`s against existing property, engineer, and engineer-project rows. **It has not been executed.** It does not insert or delete records, and absent IDs are skipped. The application's in-memory demo photos work without running this SQL.
 
 ## Requirements
 
@@ -36,7 +44,17 @@ HOVA uses the matching official AI SDK provider package through one shared facto
 
 ## Demo scenario
 
-Enter: “I'm currently living in Germany and arriving in Hargeisa on 15 January 2027. I need a furnished two-bedroom house near Jigjiga Yar, $400 to $600 per month, with parking and reliable water.” Compare two or more results. You can also ask for apartments or offices, search by sale price, or filter offices by square metres. Then ask to request a viewing; the same confirmation flow supports renters and buyers. No request is saved until the customer supplies their name/phone and presses **Confirm request**. The form sends contact details only to `/api/viewing-requests`; the model never receives them. The request remains `pending` until staff changes it in `/admin`.
+### Germany-to-Hargeisa search
+
+Use Ask HOVA with: “I'm currently living in Germany and arriving in Hargeisa on 15 January 2027. I need a furnished two-bedroom house near Jigjiga Yar, $400 to $600 per month, with parking and reliable water.” Review the ranked matches, compare at least two results, then open a property. The request should retain the original search intent and filters. You can also browse `/properties?type=rent` or `/properties?type=sale` and change the visible price, bedroom, location, property-type, area, or sort controls; these controls drive the server-side results rather than merely changing their labels.
+
+### Viewing request and staff approval
+
+On an available property, open **Request a viewing**, enter the customer details, and review the request. The request is sent only after **Confirm request**; simply opening the form or reviewing its summary does not create a record. A successful request starts as `pending`. With staff credentials configured, open `/admin` to review it and confirm or decline it. The existing viewing API still checks current availability and requires an idempotency key; the model never receives the customer's name or phone number.
+
+### Engineer and Somali questions
+
+Try “Tell me about engineer Abdi and their projects” or “Which engineer has water and plumbing experience?” on Ask HOVA, and open the engineer profile to see supplied project imagery or initials fallbacks. Switch to Somali or ask “Waa kuma injineerka ugu fiican?” / “Ii raadi guri laba qol ah oo Jigjiga Yar ku yaal” to exercise Somali responses and navigation.
 
 Try an impossible budget to see alternatives clearly marked as not exact matches, or search for an unavailable listing to confirm it cannot be requested. Manual search uses the same deterministic ranking code as the agent.
 

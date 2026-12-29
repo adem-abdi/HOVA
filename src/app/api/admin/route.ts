@@ -22,7 +22,16 @@ export async function POST(request: Request) {
 }
 export async function GET() {
   if (!(await authorized())) return Response.json({ error: "Unauthorized" }, { status: 401 });
-  try { return Response.json({ requests: await getRepository().listViewingRequests() }); }
+  try {
+    const repository = getRepository();
+    const [requests, properties] = await Promise.all([repository.listViewingRequests(), repository.listProperties()]);
+    const listings = new Map(properties.map((property) => [property.id, property]));
+    return Response.json({ requests: requests.map((request) => ({
+      ...request,
+      property_title: listings.get(request.property_id)?.title ?? "Listing no longer available",
+      property_neighbourhood: listings.get(request.property_id)?.neighbourhood ?? "",
+    })) });
+  }
   catch { return Response.json({ error: "Could not load requests." }, { status: 500 }); }
 }
 export async function PATCH(request: Request) {

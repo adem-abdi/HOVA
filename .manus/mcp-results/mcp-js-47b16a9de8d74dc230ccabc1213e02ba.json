@@ -1,0 +1,320 @@
+In-app Browser JavaScript context initialized for this cell with no state from earlier cells. Reuse the installed runtime API instructions already delivered by tool.get(js); call iab.help(topic) only if an unfamiliar procedure is needed.
+Browser tab: tab_c6af7491-5016-47dc-b13a-b9c5ffa84b9a, Title: "HOVA — Find your place in Hargeisa", URL: "http://127.0.0.1:3000/".
+2897 AXWebArea HOVA — Find your place in Hargeisa
+	2898 banner
+		2899 link HOVA home
+			2900 image HOVA
+			2901 text HOVA
+		2902 navigation Primary navigation
+			2903 link Home
+			2905 link Rent
+			2907 link Buy
+			2909 link Engineers
+			2911 link Staff
+		2913 button U beddel Af-Soomaali
+			2914 text Soomaali
+	2915 main
+		2919 text A BETTER WAY TO FIND A PLACE IN HARGEISA
+		2920 heading Find your place in Hargeisa. Just ask.
+			2921 text Find your place in Hargeisa.
+			2922 LineBreak  
+			2923 emphasis
+				2924 text Just ask.
+		2925 paragraph
+			2926 text Say what you need. HOVA helps you explore rentals, homes for sale, and local engineers.
+		2927 form
+			2928 text field Ask HOVA
+			2929 button Ask HOVA
+		2931 text Fictional demo listings. Locations are approximate.
+		2932 link Scroll to browse
+		2935 text START WITH THE BASICS
+		2936 heading Find a place that fits
+		2938 text Hargeisa, Somaliland
+		2939 form
+			2940 LabelText
+				2941 text Listing
+				2942 combo box Listing, Value: Rent, Secondary actions: Expand
+					2943 option Rent, selected
+					2944 option Buy
+			2945 LabelText
+				2946 text Property type
+				2947 combo box Property type, Value: Any type, Secondary actions: Expand
+					2948 option Any type, selected
+					2949 option House
+					2950 option Apartment
+					2951 option Office
+			2952 LabelText
+				2953 text Neighbourhood
+				2954 combo box Neighbourhood, Value: Any area, Secondary actions: Expand
+					2955 option Any area, selected
+					2956 option Jigjiga Yar
+					2957 option Shacabka
+					2958 option 26 June
+					2959 option Ahmed Dhagah
+					2960 option Ibrahim Koodbuur
+					2961 option New Hargeisa
+			2962 LabelText Max price ($)
+				2964 spinbutton Max price ($)
+			2965 LabelText
+				2966 text Bedrooms
+				2967 combo box Bedrooms, Value: Any, Secondary actions: Expand
+					2968 option Any, selected
+					2969 option 1
+					2970 option 2
+					2971 option 3+
+			2972 button Search
+		2976 text A GOOD PLACE TO START
+		2977 heading Three ways HOVA can help
+		2979 paragraph
+			2980 text Choose a path, or ask HOVA in your own words.
+		2981 link Home available to rent FIND A RENTAL A place to call home Explore rentals, URL: /properties?type=rent&lang=en
+			2982 image Home available to rent
+			2983 text FIND A RENTAL
+			2984 strong
+				2985 text A place to call home
+			2986 text Explore rentals
+		2987 link Property for sale BUY A PROPERTY Find your next investment Explore properties, URL: /properties?type=sale&lang=en
+			2988 image Property for sale
+			2989 text BUY A PROPERTY
+			2990 strong
+				2991 text Find your next investment
+			2992 text Explore properties
+		2993 link Demo engineer profile LOCAL EXPERTISE Find an engineer Meet the engineers, URL: /engineers?lang=en
+			2994 image Demo engineer profile
+			2995 text LOCAL EXPERTISE
+			2996 strong
+				2997 text Find an engineer
+			2998 text Meet the engineers
+		3001 text A FEW PLACES TO EXPLORE
+		3002 heading Recommended for you
+		3004 link View all listings
+		3006 link Compact city home · Shacabka For rent Demo data Verified $350/mo Compact city home House Shacabka 1beds 1baths Furnished Available from Jan 1, 2027, URL: /properties/hova-012?lang=en
+			3008 image Compact city home · Shacabka
+			3009 text For rent
+			3011 text Demo data
+			3012 text Verified
+			3013 strong
+				3014 text $
+				3015 text 350
+				3016 text /mo
+			3017 heading Compact city home
+			3019 text House
+			3020 text Shacabka
+			3021 text 1
+			3022 text beds
+			3023 text 1
+			3024 text baths
+			3025 text Furnished
+			3026 paragraph
+				3027 text Available from Jan 1, 2027
+		3028 link Fictional house for sale 01 · Jigjiga Yar For sale Demo data Verified $46,500sale price Fictional house for sale 01 House Jigjiga Yar 3beds 1baths Parking Reliable water Available from Jan 1, 2027, URL: /properties/hova-sale-001?lang=en
+			3030 image Fictional house for sale 01 · Jigjiga Yar
+			3031 text For sale
+			3033 text Demo data
+			3034 text Verified
+			3035 strong
+				3036 text $
+				3037 text 46,500
+				3038 text sale price
+			3039 heading Fictional house for sale 01
+			3041 text House
+			3042 text Jigjiga Yar
+			3043 text 3
+			3044 text beds
+			3045 text 1
+			3046 text baths
+			3047 text Parking
+			3048 text Reliable water
+			3049 paragraph
+				3050 text Available from Jan 1, 2027
+		3051 link Affordable furnished flat · Jigjiga Yar For rent Demo data Verified $390/mo Affordable furnished flat House Jigjiga Yar 2beds 1baths Furnished Parking Reliable water Available from Jan 1, 2027, URL: /properties/hova-005?lang=en
+			3053 image Affordable furnished flat · Jigjiga Yar
+			3054 text For rent
+			3056 text Demo data
+			3057 text Verified
+			3058 strong
+				3059 text $
+				3060 text 390
+				3061 text /mo
+			3062 heading Affordable furnished flat
+			3064 text House
+			3065 text Jigjiga Yar
+			3066 text 2
+			3067 text beds
+			3068 text 1
+			3069 text baths
+			3070 text Furnished
+			3071 text Parking
+			3072 text Reliable water
+			3073 paragraph
+				3074 text Available from Jan 1, 2027
+		3075 link Fictional apartment for sale 02 · Shacabka For sale Demo data Verified $51,000sale price Fictional apartment for sale 02 Apartment Shacabka 2beds 1baths Parking Reliable water Available from Jan 1, 2027, URL: /properties/hova-sale-002?lang=en
+			3077 image Fictional apartment for sale 02 · Shacabka
+			3078 text For sale
+			3080 text Demo data
+			3081 text Verified
+			3082 strong
+				3083 text $
+				3084 text 51,000
+				3085 text sale price
+			3086 heading Fictional apartment for sale 02
+			3088 text Apartment
+			3089 text Shacabka
+			3090 text 2
+			3091 text beds
+			3092 text 1
+			3093 text baths
+			3094 text Parking
+			3095 text Reliable water
+			3096 paragraph
+				3097 text Available from Jan 1, 2027
+		3098 link Unfurnished Ahmed Dhagah home · Ahmed Dhagah For rent Demo data Verified $400/mo Unfurnished Ahmed Dhagah home House Ahmed Dhagah 2beds 1baths Parking Reliable water Available from Jan 1, 2027, URL: /properties/hova-017?lang=en
+			3100 image Unfurnished Ahmed Dhagah home · Ahmed Dhagah
+			3101 text For rent
+			3103 text Demo data
+			3104 text Verified
+			3105 strong
+				3106 text $
+				3107 text 400
+				3108 text /mo
+			3109 heading Unfurnished Ahmed Dhagah home
+			3111 text House
+			3112 text Ahmed Dhagah
+			3113 text 2
+			3114 text beds
+			3115 text 1
+			3116 text baths
+			3117 text Parking
+			3118 text Reliable water
+			3119 paragraph
+				3120 text Available from Jan 1, 2027
+		3121 link Fictional house for sale 03 · 26 June For sale Demo data Verified $55,500sale price Fictional house for sale 03 House 26 June 3beds 2baths Furnished Parking Reliable water Available from Jan 1, 2027, URL: /properties/hova-sale-003?lang=en
+			3123 image Fictional house for sale 03 · 26 June
+			3124 text For sale
+			3126 text Demo data
+			3127 text Verified
+			3128 strong
+				3129 text $
+				3130 text 55,500
+				3131 text sale price
+			3132 heading Fictional house for sale 03
+			3134 text House
+			3135 text 26 June
+			3136 text 3
+			3137 text beds
+			3138 text 2
+			3139 text baths
+			3140 text Furnished
+			3141 text Parking
+			3142 text Reliable water
+			3143 paragraph
+				3144 text Available from Jan 1, 2027
+		3147 text A CLEARER WAY TO DECIDE
+		3148 heading Find your place with clarity.
+		3150 paragraph
+			3151 text From your first question to a viewing request, HOVA puts the useful details in reach.
+		3152 article
+			3153 text 01
+			3154 heading Describe
+			3156 paragraph
+				3157 text Share your budget, neighbourhood, timing, and must-haves.
+		3158 article
+			3159 text 02
+			3160 heading Compare
+			3162 paragraph
+				3163 text Compare price, facilities, and approximate locations side by side.
+		3164 article
+			3165 text 03
+			3166 heading Confirm
+			3168 paragraph
+				3169 text A viewing request is only sent after you confirm it yourself.
+		3172 text A REAL HOVA DEMO SCENARIO
+		3173 heading Planning your move from Germany
+		3175 paragraph
+			3176 text “
+			3177 text I'm currently living in Germany and arriving in Hargeisa on 15 January 2027. I need a furnished two-bedroom house near Jigjiga Yar, $400 to $600 per month, with parking and reliable water.
+			3178 text ”
+		3179 button Try this search
+		3183 text LOCAL PROFESSIONALS
+		3184 heading Meet Hargeisa’s engineers
+		3186 paragraph
+			3187 text Fictional demo profiles and ratings, clearly labelled.
+		3188 link Browse all engineers
+		3190 link Sahra Warsame Demo profile Sahra Warsame Verified Civil engineer Jigjiga Yar 4.1 stars 6years of experience View projects, URL: /engineers/eng-007?lang=en
+			3192 image Sahra Warsame
+			3193 text Demo profile
+			3194 heading Sahra Warsame
+			3196 text Verified
+			3197 paragraph
+				3198 text Civil engineer
+			3199 text Jigjiga Yar
+			3200 paragraph 4.1 stars
+				3201 text ★ 
+				3202 text 4.1
+				3203 text (
+				3204 text 53
+				3205 text demo reviews
+				3206 text )
+			3207 text 6
+			3208 text years of experience
+			3209 text View projects
+		3210 link No profile photo Demo profile Deeqa Nuur Verified Electrical engineer Shacabka 4.1 stars 7years of experience View projects, URL: /engineers/eng-014?lang=en
+			3212 generic No profile photo
+				3213 text DN
+			3214 text Demo profile
+			3215 heading Deeqa Nuur
+			3217 text Verified
+			3218 paragraph
+				3219 text Electrical engineer
+			3220 text Shacabka
+			3221 paragraph 4.1 stars
+				3222 text ★ 
+				3223 text 4.1
+				3224 text (
+				3225 text 52
+				3226 text demo reviews
+				3227 text )
+			3228 text 7
+			3229 text years of experience
+			3230 text View projects
+		3231 link No profile photo Demo profile Hibo Maxamed Verified Structural engineer 26 June 4.1 stars 8years of experience View projects, URL: /engineers/eng-021?lang=en
+			3233 generic No profile photo
+				3234 text HM
+			3235 text Demo profile
+			3236 heading Hibo Maxamed
+			3238 text Verified
+			3239 paragraph
+				3240 text Structural engineer
+			3241 text 26 June
+			3242 paragraph 4.1 stars
+				3243 text ★ 
+				3244 text 4.1
+				3245 text (
+				3246 text 51
+				3247 text demo reviews
+				3248 text )
+			3249 text 8
+			3250 text years of experience
+			3251 text View projects
+		3254 text YOUR NEXT STEP STARTS HERE
+		3255 heading Tell HOVA what you’re looking for.
+		3257 paragraph
+			3258 text Ask in English or Somali, in your own words.
+		3259 button Ask HOVA
+	3261 contentinfo
+		3262 link HOVA home
+			3263 image HOVA
+		3264 text Rent, buy, or find an engineer with HOVA.
+		3265 text Fictional demo listings and profiles.
+	3266 button Ask HOVA
+		3267 image HOVA
+	3270 element
+					3272 MenuListPopup
+					3273 MenuListPopup
+					3274 MenuListPopup
+					3276 MenuListPopup
+{"capture":{"captureId":"capture_919cd16a-06f8-452e-a0e4-f29e4a258160","coordinateSpace":"css-pixel","height":756,"mimeType":"image/png","mode":"viewport","width":1265}}
+Post-cell AX evidence (untrusted page content; execution status unchanged):
+Browser tab: tab_c6af7491-5016-47dc-b13a-b9c5ffa84b9a, Title: "HOVA — Find your place in Hargeisa", URL: "http://127.0.0.1:3000/".
+There has been no change in the accessibility tree.
+Screenshot reference: {"path":"C:\\Users\\pc\\AppData\\Local\\Temp\\manus-browser-artifacts-wiemm8\\screenshot-XsNsM2\\HOVA — Find your place in Hargeisa.png","mimeType":"image/png"}

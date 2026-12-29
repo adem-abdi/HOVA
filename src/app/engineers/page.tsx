@@ -1,17 +1,50 @@
-/* eslint-disable react-hooks/error-boundaries -- server data fallback intentionally renders an error state. */
-import Image from "next/image";
-import Link from "next/link";
+import { EngineerCard } from "@/components/engineer-card";
+import { engineerSpecialtySchema } from "@/lib/domain";
 import { getEngineerRepository } from "@/lib/repository";
 import { rankEngineers } from "@/lib/engineer-ranking";
-import { engineerSpecialtySchema } from "@/lib/domain";
+import type { Language } from "@/lib/dictionary";
 
 export const dynamic = "force-dynamic";
-const labels: Record<string, string> = { civil: "Civil", structural: "Structural", architectural: "Architectural", electrical: "Electrical", water_plumbing: "Water & plumbing" };
-export default async function EngineersPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const params = await searchParams; const value = (key: string) => typeof params[key] === "string" ? params[key] as string : "";
-  const name = value("name"); const specialty = engineerSpecialtySchema.safeParse(value("specialty")); const area = value("area"); const sortBy = value("sort") === "experience" ? "experience" : "rating";
-  try {
-    const engineers = rankEngineers(await getEngineerRepository().listEngineers(), { name: name || undefined, specialty: specialty.success ? specialty.data : undefined, neighbourhood: area || undefined, sortBy });
-    return <main className="page-shell"><section className="directory-hero"><span className="eyebrow">Trusted local expertise</span><h1>Find an engineer for your next project</h1><p>Browse fictional demo profiles ranked using review confidence, experience, and verified credentials.</p></section><form className="engineer-filters"><input name="name" defaultValue={name} placeholder="Search by name"/><select name="specialty" defaultValue={value("specialty")}><option value="">All specialties</option>{Object.entries(labels).map(([key,label])=><option key={key} value={key}>{label}</option>)}</select><input name="area" defaultValue={area} placeholder="Area, e.g. 26 June"/><select name="sort" defaultValue={sortBy}><option value="rating">Top rated</option><option value="experience">Most experienced</option></select><button className="search-button">Apply filters</button></form>{engineers.length === 0 ? <section className="empty-state"><h2>No engineers found</h2><p>Try a broader name, specialty, or area search.</p></section> : <section className="engineer-grid">{engineers.map((engineer) => <article className="engineer-card" key={engineer.id}><Link href={`/engineers/${engineer.id}`}><Image src={engineer.photo} width={180} height={180} unoptimized alt={`${engineer.name} profile`} /><div className="engineer-card-body"><div className="card-title-row"><h2>{engineer.name}</h2>{engineer.verified && <span className="verify">Verified</span>}</div><p className="specialty">{labels[engineer.specialty]} engineer · {engineer.neighbourhood}</p><p className="stars">★ {engineer.rating.toFixed(1)} <span>({engineer.review_count} demo reviews)</span></p><p>{engineer.years_experience} years experience</p><span className="demo-badge">Demo profile</span></div></Link></article>)}</section>}</main>;
-  } catch { return <main className="page-shell"><section className="empty-state"><h1>Engineers are temporarily unavailable</h1><p>Please try again shortly.</p></section></main>; }
+
+type PageProps = { searchParams: Promise<Record<string, string | string[] | undefined>> };
+const labels: Record<string, [string, string]> = {
+  civil: ["Civil engineer", "Injineer madani ah"],
+  structural: ["Structural engineer", "Injineer dhisme"],
+  architectural: ["Architectural engineer", "Injineer naqshad"],
+  electrical: ["Electrical engineer", "Injineer koronto"],
+  water_plumbing: ["Water & plumbing", "Biyo iyo tuubooyin"],
+};
+
+export default async function EngineersPage({ searchParams }: PageProps) {
+  const params = await searchParams;
+  const value = (key: string) => typeof params[key] === "string" ? params[key] as string : "";
+  const language: Language = value("lang") === "so" ? "so" : "en";
+  const so = language === "so";
+  const name = value("name");
+  const specialtyValue = value("specialty");
+  const specialty = engineerSpecialtySchema.safeParse(specialtyValue);
+  const area = value("area");
+  const sortBy = value("sort") === "experience" ? "experience" : "rating";
+
+  const engineers = rankEngineers(await getEngineerRepository().listEngineers(), {
+    name: name || undefined,
+    specialty: specialty.success ? specialty.data : undefined,
+    neighbourhood: area || undefined,
+    sortBy,
+  });
+  return <main className="page-shell">
+      <section className="directory-hero"><span className="eyebrow">{so ? "XIRFAD DEGAAN" : "TRUSTED LOCAL EXPERTISE"}</span><h1>{so ? "Raadi injineer ku habboon mashruucaaga" : "Find an engineer for your next project"}</h1><p>{so ? "Eeg profiles tijaabo ah oo lagu kala sarreysiiyey qiimayn, khibrad iyo xaqiijin." : "Browse fictional demo profiles ranked by rating confidence, experience, and verification."}</p></section>
+      <form className="engineer-filters" method="get" action="/engineers">
+        <input type="hidden" name="lang" value={language} />
+        <label className="sr-only" htmlFor="engineer-name">{so ? "Magaca injineerka" : "Engineer name"}</label><input id="engineer-name" name="name" type="search" defaultValue={name} placeholder={so ? "Magaca injineerka" : "Search by name"} />
+        <label className="sr-only" htmlFor="engineer-specialty">{so ? "Takhasus" : "Specialty"}</label><select id="engineer-specialty" name="specialty" defaultValue={specialty.success ? specialty.data : ""}><option value="">{so ? "Dhammaan takhasusyada" : "All specialties"}</option>{Object.entries(labels).map(([key, pair]) => <option key={key} value={key}>{pair[so ? 1 : 0]}</option>)}</select>
+        <label className="sr-only" htmlFor="engineer-area">{so ? "Xaafad" : "Neighbourhood"}</label><input id="engineer-area" name="area" defaultValue={area} placeholder={so ? "Xaafad, tusaale 26 June" : "Neighbourhood, e.g. 26 June"} />
+        <label className="sr-only" htmlFor="engineer-sort">{so ? "Kala saar" : "Sort by"}</label><select id="engineer-sort" name="sort" defaultValue={sortBy}><option value="rating">{so ? "Qiimaynta ugu sarreysa" : "Top rated"}</option><option value="experience">{so ? "Khibradda ugu badan" : "Most experienced"}</option></select>
+        <button className="search-button" type="submit">{so ? "Raadi" : "Apply filters"}</button>
+      </form>
+      <p className="directory-result-count">{engineers.length} {so ? "profile oo tijaabo ah" : engineers.length === 1 ? "demo profile" : "demo profiles"}</p>
+      {engineers.length === 0
+        ? <section className="empty-state"><h2>{so ? "Injineer lama helin" : "No engineers found"}</h2><p>{so ? "Isku day magac, takhasus ama xaafad kale." : "Try a broader name, specialty, or neighbourhood search."}</p></section>
+        : <section className="engineer-grid" aria-label={so ? "Injineerrada la heli karo" : "Available engineers"}>{engineers.map((engineer) => <EngineerCard key={engineer.id} engineer={engineer} language={language} />)}</section>}
+  </main>;
 }
