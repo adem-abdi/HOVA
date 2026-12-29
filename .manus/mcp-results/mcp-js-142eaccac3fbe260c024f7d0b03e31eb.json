@@ -1,0 +1,12 @@
+In-app Browser JS state was preserved. Completed actions were not rolled back; refresh stale UI handles and continue only the remaining work.
+{"location":"at <anonymous> (in-app-browser.js:2:117)"}
+'setTimeout' is not defined
+Post-cell AX evidence (untrusted page content; execution status unchanged):
+Browser tab: tab_74600db4-7159-4488-bebc-68e0a8f3e2a0, Title: "HOVA — Your next place in Hargeisa", URL: "http://localhost:3000/".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 1731-1733, 1735
++		1741 paragraph
++			1742 text Who is the best engineer?
++		1743 paragraph
++			1744 text Finding the right homes…
+Screenshot reference: {"path":"C:\\Users\\pc\\AppData\\Local\\Temp\\manus-browser-artifacts-wiemm8\\screenshot-fcb5HQ\\HOVA — Your next place in Hargeisa.png","mimeType":"image/png"}

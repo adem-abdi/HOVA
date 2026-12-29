@@ -1,0 +1,308 @@
+{"capture":{"captureId":"capture_2d288720-7672-4712-939b-f191766983e4","coordinateSpace":"css-pixel","height":756,"mimeType":"image/png","mode":"viewport","width":1265}}
+Browser tab: tab_74600db4-7159-4488-bebc-68e0a8f3e2a0, Title: "HOVA — Your next place in Hargeisa", URL: "http://localhost:3000/properties?type=rent".
+1768 AXWebArea HOVA — Your next place in Hargeisa
+	1769 banner
+		1770 link HOVA home
+			1771 image HOVA
+			1772 text HOVA
+		1773 navigation Primary navigation
+			1774 link Home
+			1776 link Rent
+			1778 link Buy
+			1780 link Engineers
+			1782 link Staff
+		1784 link Soomaali
+	1951 main
+		1953 text Available listings
+		1954 heading Available places in Hargeisa
+		1956 paragraph
+			1957 text 47 listings found
+		1958 link See properties for sale, URL: /properties?lang=en&type=sale
+		1960 text Sort
+		1962 link Newest, URL: /properties?lang=en&type=rent
+		1964 link Lowest price, URL: /properties?lang=en&type=rent&sort=price_asc
+		1966 link Highest price, URL: /properties?lang=en&type=rent&sort=price_desc
+		1968 link Rent ×, URL: /properties?lang=en
+			1969 text Rent
+			1970 text  ×
+		1971 link Clear filters, URL: /properties
+		1973 link Property listing image Demo data Verified $485/mo Ready office Jigjiga Yar 48 m² 2 baths Parking Reliable water From Jan 1, 2027, URL: /properties/hova-office-001
+			1975 image Property listing image
+			1976 text Demo data
+			1977 text Verified
+			1978 strong
+				1979 text $
+				1980 text 485
+				1981 text /mo
+			1982 heading Ready office
+			1984 text Jigjiga Yar
+			1985 text 48
+			1986 text  
+			1987 text m²
+			1988 text 2
+			1989 text  
+			1990 text baths
+			1991 text Parking
+			1992 text Reliable water
+			1993 paragraph
+				1994 text From Jan 1, 2027
+		1995 link Property listing image Demo data Verified $520/mo Ready office Shacabka 56 m² 1 baths Parking Reliable water From Jan 1, 2027, URL: /properties/hova-office-002
+			1997 image Property listing image
+			1998 text Demo data
+			1999 text Verified
+			2000 strong
+				2001 text $
+				2002 text 520
+				2003 text /mo
+			2004 heading Ready office
+			2006 text Shacabka
+			2007 text 56
+			2008 text  
+			2009 text m²
+			2010 text 1
+			2011 text  
+			2012 text baths
+			2013 text Parking
+			2014 text Reliable water
+			2015 paragraph
+				2016 text From Jan 1, 2027
+		2017 link Property listing image Demo data Verified $555/mo Ready office 26 June 64 m² 2 baths Parking Reliable water From Jan 1, 2027, URL: /properties/hova-office-003
+			2019 image Property listing image
+			2020 text Demo data
+			2021 text Verified
+			2022 strong
+				2023 text $
+				2024 text 555
+				2025 text /mo
+			2026 heading Ready office
+			2028 text 26 June
+			2029 text 64
+			2030 text  
+			2031 text m²
+			2032 text 2
+			2033 text  
+			2034 text baths
+			2035 text Parking
+			2036 text Reliable water
+			2037 paragraph
+				2038 text From Jan 1, 2027
+		2039 link Property listing image Demo data Verified $590/mo Ready office Ahmed Dhagah 72 m² 1 baths Reliable water From Jan 1, 2027, URL: /properties/hova-office-004
+			2041 image Property listing image
+			2042 text Demo data
+			2043 text Verified
+			2044 strong
+				2045 text $
+				2046 text 590
+				2047 text /mo
+			2048 heading Ready office
+			2050 text Ahmed Dhagah
+			2051 text 72
+			2052 text  
+			2053 text m²
+			2054 text 1
+			2055 text  
+			2056 text baths
+			2057 text Reliable water
+			2058 paragraph
+				2059 text From Jan 1, 2027
+		2060 link Property listing image Demo data Verified $625/mo Ready office Ibrahim Koodbuur 80 m² 2 baths Parking From Jan 1, 2027, URL: /properties/hova-office-005
+			2062 image Property listing image
+			2063 text Demo data
+			2064 text Verified
+			2065 strong
+				2066 text $
+				2067 text 625
+				2068 text /mo
+			2069 heading Ready office
+			2071 text Ibrahim Koodbuur
+			2072 text 80
+			2073 text  
+			2074 text m²
+			2075 text 2
+			2076 text  
+			2077 text baths
+			2078 text Parking
+			2079 paragraph
+				2080 text From Jan 1, 2027
+		2081 link Property listing image Demo data Verified $660/mo Ready office New Hargeisa 88 m² 1 baths Parking Reliable water From Jan 1, 2027, URL: /properties/hova-office-006
+			2083 image Property listing image
+			2084 text Demo data
+			2085 text Verified
+			2086 strong
+				2087 text $
+				2088 text 660
+				2089 text /mo
+			2090 heading Ready office
+			2092 text New Hargeisa
+			2093 text 88
+			2094 text  
+			2095 text m²
+			2096 text 1
+			2097 text  
+			2098 text baths
+			2099 text Parking
+			2100 text Reliable water
+			2101 paragraph
+				2102 text From Jan 1, 2027
+		2103 link Property listing image Demo data $695/mo Ready office Jigjiga Yar 96 m² 2 baths Parking Reliable water From Jan 1, 2027, URL: /properties/hova-office-007
+			2105 image Property listing image
+			2106 text Demo data
+			2107 strong
+				2108 text $
+				2109 text 695
+				2110 text /mo
+			2111 heading Ready office
+			2113 text Jigjiga Yar
+			2114 text 96
+			2115 text  
+			2116 text m²
+			2117 text 2
+			2118 text  
+			2119 text baths
+			2120 text Parking
+			2121 text Reliable water
+			2122 paragraph
+				2123 text From Jan 1, 2027
+		2124 link Property listing image Demo data Verified $730/mo Ready office Shacabka 104 m² 1 baths Reliable water From Jan 1, 2027, URL: /properties/hova-office-008
+			2126 image Property listing image
+			2127 text Demo data
+			2128 text Verified
+			2129 strong
+				2130 text $
+				2131 text 730
+				2132 text /mo
+			2133 heading Ready office
+			2135 text Shacabka
+			2136 text 104
+			2137 text  
+			2138 text m²
+			2139 text 1
+			2140 text  
+			2141 text baths
+			2142 text Reliable water
+			2143 paragraph
+				2144 text From Jan 1, 2027
+		2145 link Property listing image Demo data Verified $765/mo Ready office 26 June 112 m² 2 baths Parking Reliable water From Jan 1, 2027, URL: /properties/hova-office-009
+			2147 image Property listing image
+			2148 text Demo data
+			2149 text Verified
+			2150 strong
+				2151 text $
+				2152 text 765
+				2153 text /mo
+			2154 heading Ready office
+			2156 text 26 June
+			2157 text 112
+			2158 text  
+			2159 text m²
+			2160 text 2
+			2161 text  
+			2162 text baths
+			2163 text Parking
+			2164 text Reliable water
+			2165 paragraph
+				2166 text From Jan 1, 2027
+		2167 link Property listing image Demo data Verified $800/mo Ready office Ahmed Dhagah 120 m² 1 baths Parking From Jan 1, 2027, URL: /properties/hova-office-010
+			2169 image Property listing image
+			2170 text Demo data
+			2171 text Verified
+			2172 strong
+				2173 text $
+				2174 text 800
+				2175 text /mo
+			2176 heading Ready office
+			2178 text Ahmed Dhagah
+			2179 text 120
+			2180 text  
+			2181 text m²
+			2182 text 1
+			2183 text  
+			2184 text baths
+			2185 text Parking
+			2186 paragraph
+				2187 text From Jan 1, 2027
+		2188 link Property listing image Demo data Verified $835/mo Ready office Ibrahim Koodbuur 128 m² 2 baths Parking Reliable water From Jan 1, 2027, URL: /properties/hova-office-011
+			2190 image Property listing image
+			2191 text Demo data
+			2192 text Verified
+			2193 strong
+				2194 text $
+				2195 text 835
+				2196 text /mo
+			2197 heading Ready office
+			2199 text Ibrahim Koodbuur
+			2200 text 128
+			2201 text  
+			2202 text m²
+			2203 text 2
+			2204 text  
+			2205 text baths
+			2206 text Parking
+			2207 text Reliable water
+			2208 paragraph
+				2209 text From Jan 1, 2027
+		2210 link Property listing image Demo data Verified $870/mo Ready office New Hargeisa 136 m² 1 baths Reliable water From Jan 1, 2027, URL: /properties/hova-office-012
+			2212 image Property listing image
+			2213 text Demo data
+			2214 text Verified
+			2215 strong
+				2216 text $
+				2217 text 870
+				2218 text /mo
+			2219 heading Ready office
+			2221 text New Hargeisa
+			2222 text 136
+			2223 text  
+			2224 text m²
+			2225 text 1
+			2226 text  
+			2227 text baths
+			2228 text Reliable water
+			2229 paragraph
+				2230 text From Jan 1, 2027
+		2231 link Show more, URL: /properties?lang=en&type=rent&limit=24
+	1938 contentinfo
+		1939 link HOVA
+			1940 image HOVA
+		1941 text Rent, buy, or find an engineer with HOVA.
+	1942 button Ask HOVA
+		1943 image HOVA
+	2234 complementary HOVA assistant
+		2235 image HOVA
+		2236 strong
+			2237 text HOVA
+		2238 text Assistant
+		2239 button Close
+		2240 paragraph
+			2241 text Who is the best engineer?
+		2242 link SW Sahra Warsame Civil engineer · Jigjiga Yar ★ 4.1 (53 reviews) 6 years experience
+			2243 text SW
+			2245 text Sahra Warsame
+			2246 text Civil engineer
+			2247 text  · 
+			2248 text Jigjiga Yar
+			2249 text ★ 
+			2250 text 4.1
+			2252 text (
+			2253 text 53
+			2254 text  
+			2255 text reviews
+			2256 text )
+			2257 text 6
+			2258 text  
+			2259 text years experience
+		2260 paragraph
+			2261 text The top-ranked engineer is 
+			2262 strong
+				2263 text Sahra Warsame
+			2264 text , a civil engineer based in Jigjiga Yar. She ranked first on rating (4.1 from 53 reviews), has 6 years of experience, and is verified. Her profile and projects are demo data for testing, so the rating and project details are not real-world records. Would you like to see her projects, or compare her with another engineer?
+		2265 form
+			2266 text field Message
+			2267 button Send, disabled
+	1946 element
+		1947 element
+	1949 alert Available places in Hargeisa
+Post-cell AX evidence (untrusted page content; execution status unchanged):
+Browser tab: tab_74600db4-7159-4488-bebc-68e0a8f3e2a0, Title: "HOVA — Your next place in Hargeisa", URL: "http://localhost:3000/properties?type=rent".
+Post-cell AX already delivered in cell.
+Screenshot reference: {"path":"C:\\Users\\pc\\AppData\\Local\\Temp\\manus-browser-artifacts-wiemm8\\screenshot-6881yJ\\HOVA — Your next place in Hargeisa.png","mimeType":"image/png"}

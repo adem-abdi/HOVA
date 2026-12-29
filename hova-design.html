@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HOVA design reference</title>
+<!--
+DESIGN REFERENCE FOR THE DEVELOPER (match this; keep real data and logic)
+- Logo: public/logo.png in the header and chat.
+- Chat: one component in the root layout, visible on every page. Floating button
+  bottom-right; side panel on desktop, full screen on phones. History survives
+  navigation. It knows the current page (property or engineer). Remove the chat
+  box embedded in the home page and the separate filter column.
+- Chat results use the compact horizontal card (.mini), never a huge image.
+- Text in this file is sample content. Use database data and the EN/SO dictionary.
+-->
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F7F7F3;--card:#fff;--ink:#14201B;--mute:#56635D;--line:#E3E6E0;--brand:#173F32;--on:#fff;--soft:#E8EFE9;--star:#B7790F}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0F1613;--card:#18221E;--ink:#EEF3F0;--mute:#A9B8B0;--line:#2B3A33;--brand:#8FD0B5;--on:#0F1613;--soft:#22332B;--star:#F0B94A}}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+h1,h2{font-family:Fraunces,Georgia,serif;line-height:1.1}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px}
+.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding-top:12px}
+.logo{display:flex;gap:8px;align-items:center;font-weight:600;margin-right:auto}
+.logo img{height:36px}
+nav button{padding:0 14px;border-radius:99px;font-weight:600;color:var(--mute)}
+nav button[aria-current]{background:var(--soft);color:var(--ink)}
+.view{display:none}.view.on{display:block}
+.hero{padding:56px 0 32px;max-width:720px}
+h1{font-size:clamp(2.2rem,6vw,3.8rem)}
+.hero p{color:var(--mute);margin:14px 0 24px;font-size:1.125rem}
+.ask{display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 12px 32px #0000000f}
+.ask input{flex:1;min-width:0;border:0;background:none;padding:0 10px}
+.go{background:var(--brand);color:var(--on);border-radius:10px;padding:0 20px;font-weight:600}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin:16px 0 56px}
+.tile,.c{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left}
+.tile{padding:20px}.tile b{display:block;font-size:1.15rem}.tile span,.m{color:var(--mute);font-size:.9rem}
+.ph{aspect-ratio:4/3;background:var(--soft);display:grid;place-items:center;font-size:2.5rem}
+.body{padding:16px}.price{font-size:1.5rem;font-weight:600}
+.eng{display:flex;gap:14px;padding:18px;align-items:center}
+.av{width:60px;height:60px;border-radius:50%;background:var(--brand);color:var(--on);display:grid;place-items:center;font-weight:600;flex:none}
+.star{color:var(--star);font-weight:600}
+#fab{position:fixed;right:20px;bottom:20px;background:var(--brand);color:var(--on);border-radius:99px;padding:0 22px;height:56px;font-weight:600;box-shadow:0 10px 30px #0004}
+#chat{position:fixed;inset:0 0 0 auto;width:min(420px,100%);background:var(--card);border-left:1px solid var(--line);display:none;flex-direction:column;box-shadow:-20px 0 50px #0002}
+#chat.on{display:flex}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+.msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.bot,.me{padding:10px 14px;border-radius:14px;max-width:85%}.bot{background:var(--soft)}.me{background:var(--brand);color:var(--on);align-self:flex-end}
+.mini{display:flex;gap:12px;border:1px solid var(--line);border-radius:12px;padding:8px}
+.mini .ph{width:84px;aspect-ratio:1;border-radius:8px;flex:none;font-size:1.5rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips button{border:1px solid var(--line);border-radius:99px;padding:0 14px}
+#chat .ask{margin:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo"><img src="logo.png" alt="" onerror="this.remove()">HOVA</div>
+  <nav><button data-v="home" aria-current="page">Home</button><button data-v="rent">Rent</button><button data-v="rent">Buy</button><button data-v="eng">Engineers</button></nav>
+  <button>Soomaali</button>
+</header>
+
+<main id="home" class="view on">
+  <section class="hero">
+    <h1>Your next place in Hargeisa starts with one sentence.</h1>
+    <p>Rent, buy, or find an engineer. Tell HOVA what you need.</p>
+    <div class="ask"><input aria-label="Ask HOVA" placeholder="A 2-bedroom near Jigjiga Yar under $600"><button class="go open">Ask HOVA</button></div>
+  </section>
+  <div class="grid">
+    <button class="tile open"><b>🏠 Rent a place</b><span>Houses, apartments and offices</span></button>
+    <button class="tile open"><b>🔑 Buy a property</b><span>Compare homes and offices for sale</span></button>
+    <button class="tile open"><b>📐 Find an engineer</b><span>Ratings and past projects</span></button>
+  </div>
+</main>
+
+<main id="rent" class="view">
+  <h2 style="margin-top:32px">Places in Hargeisa</h2>
+  <div class="chips" style="margin-top:12px"><button>All</button><button>Houses</button><button>Apartments</button><button>Offices</button></div>
+  <div class="grid">
+    <article class="c"><div class="ph">🏠</div><div class="body"><div class="price">$520 <span class="m">/month</span></div><b>Family house with courtyard</b><div class="m">Jigjiga Yar · 2 beds · 1 bath</div></div></article>
+    <article class="c"><div class="ph">🏢</div><div class="body"><div class="price">$485 <span class="m">/month</span></div><b>Bright office near main road</b><div class="m">Shacabka · 48 m² · Parking</div></div></article>
+  </div>
+</main>
+
+<main id="eng" class="view">
+  <h2 style="margin-top:32px">Engineers</h2>
+  <div class="grid">
+    <article class="c eng"><div class="av">SW</div><div><b>Sahra Warsame</b><div class="m">Civil · Jigjiga Yar</div><span class="star">★ 4.8</span> <span class="m">53 demo reviews</span></div></article>
+    <article class="c eng"><div class="av">DN</div><div><b>Deeqa Nuur</b><div class="m">Electrical · Shacabka</div><span class="star">★ 4.6</span> <span class="m">52 demo reviews</span></div></article>
+  </div>
+</main>
+</div>
+
+<button id="fab" class="open">💬 Ask HOVA</button>
+<aside id="chat" aria-label="HOVA assistant">
+  <div class="top"><b>HOVA assistant</b><button id="x" aria-label="Close">✕</button></div>
+  <div class="msgs">
+    <div class="bot">Hi, what are you looking for?</div>
+    <div class="me">Best office in Jigjiga Yar</div>
+    <div class="bot">This one matches your area.</div>
+    <div class="mini"><div class="ph">🏢</div><div><b>$485 /month</b><div>Bright office</div><div class="m">Jigjiga Yar · 48 m²</div></div></div>
+    <div class="chips"><button>Compare</button><button>Request viewing</button></div>
+  </div>
+  <div class="ask"><input aria-label="Message" placeholder="Ask anything"><button class="go">Send</button></div>
+</aside>
+<script>
+const $=s=>document.querySelectorAll(s),chat=document.getElementById('chat');
+$('.open').forEach(b=>b.onclick=()=>chat.classList.add('on'));
+document.getElementById('x').onclick=()=>chat.classList.remove('on');
+$('nav button').forEach(b=>b.onclick=()=>{$('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.v));$('nav button').forEach(n=>n.removeAttribute('aria-current'));b.setAttribute('aria-current','page')});
+</script>
+</body>
+</html>

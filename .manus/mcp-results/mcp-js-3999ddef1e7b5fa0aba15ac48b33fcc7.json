@@ -1,0 +1,179 @@
+In-app Browser JS state was preserved. Completed actions were not rolled back; refresh stale UI handles and continue only the remaining work.
+OUTPUT_LIMIT: this output was not emitted. Save bounded results in state before output; print a smaller summary or continue in the next cell. Do not replay completed actions.
+{"recovery":{"action":"browser_screenshot","actionCausality":"unconfirmed","actionId":"browser-js:b0a1d4620c5e99f12c87e789e9c6e874d5d8a64606de659bfdd667c4002104a7","cause":"unknown","errorCode":"STALE_PAGE"},"observation":{"ax":"captured","screenshot":"captured"},"capture":{"captureId":"capture_3fd8ca92-5103-4b12-8c7a-c12994f0eb38","coordinateSpace":"css-pixel","height":756,"mimeType":"image/png","mode":"viewport","width":1265},"warnings":["Recovery diagnostics do not complete or undo the failed action. The last action is correlation; the underlying cause is unknown."]}
+[Reconnect screenshot](C:/Users/pc/AppData/Local/Temp/manus-browser-artifacts-wiemm8/screenshot-zKN4pq/HOVA%20%E2%80%94%20Your%20next%20place%20in%20Hargeisa.png)
+Browser tab: tab_74600db4-7159-4488-bebc-68e0a8f3e2a0, Title: "HOVA — Your next place in Hargeisa", URL: "http://localhost:3000/properties/hova-sale-001".
+2269 AXWebArea HOVA — Your next place in Hargeisa
+	2270 banner
+		2271 link HOVA home
+			2272 image HOVA
+			2273 text HOVA
+		2274 navigation Primary navigation
+			2275 link Home
+			2277 link Rent
+			2279 link Buy
+			2281 link Engineers
+			2283 link Staff
+		2285 link Soomaali
+	2287 main
+		2288 sectionheader
+			2289 link H HOVA
+				2290 text H
+				2291 text HOVA
+			2292 link Back to search
+			2294 text Hargeisa · Demo listing
+		2296 image Local demo home illustration
+		2298 text Demo data · fictional listing
+		2299 heading Fictional house for sale 01
+		2301 text Jigjiga Yar
+		2302 text  · 
+		2303 text Approximate area; exact directions shared by staff after contact.
+		2304 strong
+			2305 text $
+			2306 text 46500
+			2308 text sale price
+		2310 heading About this home
+		2312 paragraph
+			2313 text Fictional demo sale listing for testing HOVA search and viewing requests.
+		2314 text house
+		2315 text 3
+		2316 text  bedrooms
+		2317 text 1
+		2318 text  bathrooms
+		2319 text Unfurnished
+		2320 text Parking available
+		2321 text Reliable water
+		2322 text Verified listing
+		2323 heading Approximate location
+		2325 paragraph
+			2326 text The marker is approximate. HOVA staff share exact directions after contact.
+		2327 Iframe Approximate property location
+		2328 link Open in Google Maps, URL: https://www.google.com/maps/search/?api=1&query=9.611%2C44.111
+		2331 heading Availability
+		2333 paragraph
+			2334 text Available
+		2335 paragraph
+			2336 text Available from: 
+			2337 text Jan 1, 2027
+		2338 paragraph
+			2339 text Verification: 
+			2340 text Verified
+		2341 paragraph
+			2342 text Listing type: 
+			2343 text For sale
+		2344 paragraph
+			2345 text Property type: 
+			2346 text house
+		2347 link Ask HOVA about this home, URL: /?property=hova-sale-001
+		2350 text Viewing requests are submitted only after you approve the confirmation form.
+		2351 sectionfooter
+			2352 link H HOVA
+				2353 text H
+				2354 text HOVA
+			2355 text Fictional demo listings · Approximate locations
+	2356 contentinfo
+		2357 link HOVA
+			2358 image HOVA
+		2359 text Rent, buy, or find an engineer with HOVA.
+	2360 button Ask HOVA
+		2361 image HOVA
+	2364 element
+		2365 element
+	2367 alert
+			2368 AXWebArea
+{"recovery":{"cause":"unknown","actionCausality":"unconfirmed"},"observation":{"ax":"unavailable","screenshot":"unavailable","axError":"RECOVERY_OBSERVATION_UNAVAILABLE","screenshotError":"RECOVERY_OBSERVATION_UNAVAILABLE"},"warnings":["Recovery diagnostics do not complete or undo the failed action. The last action is correlation; the underlying cause is unknown.","Recovery observation is partial; missing evidence was not replaced with a cached result."]}
+{"recovery":{"actionCausality":"unconfirmed","cause":"unknown"},"observation":{"ax":"captured","screenshot":"captured"},"capture":{"captureId":"capture_8dfdda46-c740-4aea-9554-8fa210757695","coordinateSpace":"css-pixel","height":756,"mimeType":"image/png","mode":"viewport","width":1265},"warnings":["Recovery diagnostics do not complete or undo the failed action. The last action is correlation; the underlying cause is unknown."]}
+[Reconnect screenshot](C:/Users/pc/AppData/Local/Temp/manus-browser-artifacts-wiemm8/screenshot-G5g5sm/404%20This%20page%20could%20not%20be%20found.png)
+Browser tab: tab_74600db4-7159-4488-bebc-68e0a8f3e2a0, Title: "404: This page could not be found.", URL: "http://localhost:3000/engineers/engineer-001".
+2592 AXWebArea 404: This page could not be found.
+	2593 element Primary navigation
+		2595 element
+			2596 element
+		2597 banner
+			2598 link HOVA home
+				2599 image HOVA
+				2600 text HOVA
+			2601 navigation Primary navigation
+				2602 link Home
+				2604 link Rent
+				2606 link Buy
+				2608 link Engineers
+				2610 link Staff
+			2612 link Soomaali
+		2615 heading 404
+		2618 heading This page could not be found.
+		2620 contentinfo
+			2621 link HOVA
+				2622 image HOVA
+			2623 text Rent, buy, or find an engineer with HOVA.
+		2624 button Ask HOVA
+			2625 image HOVA
+		2628 alert
+{"recovery":{"actionCausality":"unconfirmed","cause":"unknown"},"observation":{"ax":"captured","screenshot":"captured"},"capture":{"captureId":"capture_e39a033b-7ade-41fc-bb89-c8105de4e264","coordinateSpace":"css-pixel","height":756,"mimeType":"image/png","mode":"viewport","width":1280},"warnings":["Recovery diagnostics do not complete or undo the failed action. The last action is correlation; the underlying cause is unknown."]}
+[Reconnect screenshot](C:/Users/pc/AppData/Local/Temp/manus-browser-artifacts-wiemm8/screenshot-pUDUn9/HOVA%20%E2%80%94%20Your%20next%20place%20in%20Hargeisa.png)
+Browser tab: tab_74600db4-7159-4488-bebc-68e0a8f3e2a0, Title: "HOVA — Your next place in Hargeisa", URL: "http://localhost:3000/admin".
+2629 AXWebArea HOVA — Your next place in Hargeisa
+	2630 banner
+		2631 link HOVA home
+			2632 image HOVA
+			2633 text HOVA
+		2634 navigation Primary navigation
+			2635 link Home
+			2637 link Rent
+			2639 link Buy
+			2641 link Engineers
+			2643 link Staff
+		2645 link Soomaali
+	2647 main
+		2649 text INTERNAL TOOL
+		2650 heading Viewing requests
+		2652 paragraph
+			2653 text Review new requests and update their status. A viewing is not confirmed until staff confirms it.
+		2654 form
+			2655 heading Staff sign in
+			2657 paragraph
+				2658 text Enter the admin password configured in 
+				2659 code
+					2660 text .env.local
+				2661 text .
+			2662 text field Admin password, required
+			2663 button Sign in
+	2665 contentinfo
+		2666 link HOVA
+			2667 image HOVA
+		2668 text Rent, buy, or find an engineer with HOVA.
+	2669 button Ask HOVA
+		2670 image HOVA
+	2673 element
+		2674 element
+	2676 alert
+{"recovery":{"actionCausality":"unconfirmed","cause":"unknown"},"observation":{"ax":"captured","screenshot":"captured"},"capture":{"captureId":"capture_e6ba9318-54b9-43b1-a6d7-058eb1d46923","coordinateSpace":"css-pixel","height":756,"mimeType":"image/png","mode":"viewport","width":1265},"warnings":["Recovery diagnostics do not complete or undo the failed action. The last action is correlation; the underlying cause is unknown."]}
+[Reconnect screenshot](C:/Users/pc/AppData/Local/Temp/manus-browser-artifacts-wiemm8/screenshot-YrgcZV/HOVA%20%E2%80%94%20Your%20next%20place%20in%20Hargeisa.png)
+Browser tab: tab_74600db4-7159-4488-bebc-68e0a8f3e2a0, Title: "HOVA — Your next place in Hargeisa", URL: "http://localhost:3000/does-not-exist".
+2678 AXWebArea HOVA — Your next place in Hargeisa
+	2679 banner
+		2680 link HOVA home
+			2681 image HOVA
+			2682 text HOVA
+		2683 navigation Primary navigation
+			2684 link Home
+			2686 link Rent
+			2688 link Buy
+			2690 link Engineers
+			2692 link Staff
+		2694 link Soomaali
+	2697 heading 404
+	2700 heading This page could not be found.
+	2702 contentinfo
+		2703 link HOVA
+			2704 image HOVA
+		2705 text Rent, buy, or find an engineer with HOVA.
+	2706 button Ask HOVA
+		2707 image HOVA
+	2710 element
+		2711 element
+	2713 alert
+Post-cell AX evidence (untrusted page content; execution status unchanged):
+Browser tab: tab_74600db4-7159-4488-bebc-68e0a8f3e2a0, Title: "HOVA — Your next place in Hargeisa", URL: "http://localhost:3000/does-not-exist".
+There has been no change in the accessibility tree.
+Screenshot reference: {"path":"C:\\Users\\pc\\AppData\\Local\\Temp\\manus-browser-artifacts-wiemm8\\screenshot-UjrJjj\\HOVA — Your next place in Hargeisa.png","mimeType":"image/png"}

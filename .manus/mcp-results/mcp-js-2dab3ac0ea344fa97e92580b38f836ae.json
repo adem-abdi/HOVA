@@ -1,0 +1,311 @@
+{"recovery":{"actionCausality":"unconfirmed","cause":"unknown"},"observation":{"ax":"captured","screenshot":"captured"},"capture":{"captureId":"capture_5301a89a-952b-40c4-bee1-f8af6077b751","coordinateSpace":"css-pixel","height":756,"mimeType":"image/png","mode":"viewport","width":1265},"warnings":["Recovery diagnostics do not complete or undo the failed action. The last action is correlation; the underlying cause is unknown."]}
+[Reconnect screenshot](C:/Users/pc/AppData/Local/Temp/manus-browser-artifacts-wiemm8/screenshot-8QmIJl/HOVA%20%E2%80%94%20Your%20next%20place%20in%20Hargeisa.png)
+Browser tab: tab_74600db4-7159-4488-bebc-68e0a8f3e2a0, Title: "HOVA — Your next place in Hargeisa", URL: "http://localhost:3000/".
+1542 AXWebArea HOVA — Your next place in Hargeisa
+	1543 banner
+		1544 link HOVA home
+			1545 image HOVA
+			1546 text HOVA
+		1547 navigation Primary navigation
+			1548 link Home
+			1550 link Rent
+			1552 link Buy
+			1554 link Engineers
+			1556 link Staff
+		1558 link Soomaali
+	1560 main
+		1562 heading Your next place in Hargeisa starts with one sentence.
+		1564 paragraph
+			1565 text Rent, buy, or find an engineer. Tell HOVA what you need.
+		1566 form
+			1567 text field Ask HOVA
+			1568 button Ask HOVA
+		1571 button ⌂ Find a rental Houses, apartments and offices
+			1573 text ⌂ 
+			1574 text Find a rental
+			1575 text Houses, apartments and offices
+		1576 button ⌕ Buy a property Compare homes and offices for sale
+			1578 text ⌕ 
+			1579 text Buy a property
+			1580 text Compare homes and offices for sale
+		1581 button ⌁ Find an engineer Ratings and past projects
+			1583 text ⌁ 
+			1584 text Find an engineer
+			1585 text Ratings and past projects
+		1587 text HOVA selection
+		1588 heading Recommended for you
+		1590 link View all, URL: /properties
+		1592 link Property listing image Demo data Verified $46500sale price Fictional house for sale 01 Jigjiga Yar 3beds 1baths Parking Reliable water From Jan 1, 2027, URL: /properties/hova-sale-001
+			1594 image Property listing image
+			1595 text Demo data
+			1596 text Verified
+			1597 strong
+				1598 text $
+				1599 text 46500
+				1600 text sale price
+			1601 heading Fictional house for sale 01
+			1603 text Jigjiga Yar
+			1604 text 3
+			1605 text beds
+			1606 text 1
+			1607 text baths
+			1608 text Parking
+			1609 text Reliable water
+			1610 paragraph
+				1611 text From Jan 1, 2027
+		1612 link Property listing image Demo data Verified $51000sale price Fictional apartment for sale 02 Shacabka 2beds 1baths Parking Reliable water From Jan 1, 2027, URL: /properties/hova-sale-002
+			1614 image Property listing image
+			1615 text Demo data
+			1616 text Verified
+			1617 strong
+				1618 text $
+				1619 text 51000
+				1620 text sale price
+			1621 heading Fictional apartment for sale 02
+			1623 text Shacabka
+			1624 text 2
+			1625 text beds
+			1626 text 1
+			1627 text baths
+			1628 text Parking
+			1629 text Reliable water
+			1630 paragraph
+				1631 text From Jan 1, 2027
+		1632 link Property listing image Demo data Verified $55500sale price Fictional house for sale 03 26 June 3beds 2baths Furnished Parking From Jan 1, 2027, URL: /properties/hova-sale-003
+			1634 image Property listing image
+			1635 text Demo data
+			1636 text Verified
+			1637 strong
+				1638 text $
+				1639 text 55500
+				1640 text sale price
+			1641 heading Fictional house for sale 03
+			1643 text 26 June
+			1644 text 3
+			1645 text beds
+			1646 text 2
+			1647 text baths
+			1648 text Furnished
+			1649 text Parking
+			1650 paragraph
+				1651 text From Jan 1, 2027
+		1652 link Property listing image Demo data Verified $60000sale price Fictional apartment for sale 04 Ahmed Dhagah 2beds 1baths Parking Reliable water From Jan 1, 2027, URL: /properties/hova-sale-004
+			1654 image Property listing image
+			1655 text Demo data
+			1656 text Verified
+			1657 strong
+				1658 text $
+				1659 text 60000
+				1660 text sale price
+			1661 heading Fictional apartment for sale 04
+			1663 text Ahmed Dhagah
+			1664 text 2
+			1665 text beds
+			1666 text 1
+			1667 text baths
+			1668 text Parking
+			1669 text Reliable water
+			1670 paragraph
+				1671 text From Jan 1, 2027
+		1672 link Property listing image Demo data Verified $64500sale price Fictional house for sale 05 Ibrahim Koodbuur 3beds 1baths Parking Reliable water From Jan 1, 2027, URL: /properties/hova-sale-005
+			1674 image Property listing image
+			1675 text Demo data
+			1676 text Verified
+			1677 strong
+				1678 text $
+				1679 text 64500
+				1680 text sale price
+			1681 heading Fictional house for sale 05
+			1683 text Ibrahim Koodbuur
+			1684 text 3
+			1685 text beds
+			1686 text 1
+			1687 text baths
+			1688 text Parking
+			1689 text Reliable water
+			1690 paragraph
+				1691 text From Jan 1, 2027
+		1692 link Property listing image Demo data Verified $69000sale price Fictional apartment for sale 06 New Hargeisa 2beds 2baths Furnished Parking From Jan 1, 2027, URL: /properties/hova-sale-006
+			1694 image Property listing image
+			1695 text Demo data
+			1696 text Verified
+			1697 strong
+				1698 text $
+				1699 text 69000
+				1700 text sale price
+			1701 heading Fictional apartment for sale 06
+			1703 text New Hargeisa
+			1704 text 2
+			1705 text beds
+			1706 text 2
+			1707 text baths
+			1708 text Furnished
+			1709 text Parking
+			1710 paragraph
+				1711 text From Jan 1, 2027
+	1712 contentinfo
+		1713 link HOVA
+			1714 image HOVA
+		1715 text Rent, buy, or find an engineer with HOVA.
+	1716 button Ask HOVA
+		1717 image HOVA
+	1720 element
+		1721 element
+	1723 alert
+{"capture":{"captureId":"capture_df67c06e-58bf-4c11-83f1-f1cc7bf83326","coordinateSpace":"css-pixel","height":756,"mimeType":"image/png","mode":"viewport","width":1265}}
+Browser tab: tab_74600db4-7159-4488-bebc-68e0a8f3e2a0, Title: "HOVA — Your next place in Hargeisa", URL: "http://localhost:3000/".
+1542 AXWebArea HOVA — Your next place in Hargeisa
+	1543 banner
+		1544 link HOVA home
+			1545 image HOVA
+			1546 text HOVA
+		1547 navigation Primary navigation
+			1548 link Home
+			1550 link Rent
+			1552 link Buy
+			1554 link Engineers
+			1556 link Staff
+		1558 link Soomaali
+	1560 main
+		1562 heading Your next place in Hargeisa starts with one sentence.
+		1564 paragraph
+			1565 text Rent, buy, or find an engineer. Tell HOVA what you need.
+		1566 form
+			1567 text field Ask HOVA
+			1568 button Ask HOVA
+		1571 button ⌂ Find a rental Houses, apartments and offices
+			1573 text ⌂ 
+			1574 text Find a rental
+			1575 text Houses, apartments and offices
+		1576 button ⌕ Buy a property Compare homes and offices for sale
+			1578 text ⌕ 
+			1579 text Buy a property
+			1580 text Compare homes and offices for sale
+		1581 button ⌁ Find an engineer Ratings and past projects
+			1583 text ⌁ 
+			1584 text Find an engineer
+			1585 text Ratings and past projects
+		1587 text HOVA selection
+		1588 heading Recommended for you
+		1590 link View all, URL: /properties
+		1592 link Property listing image Demo data Verified $46500sale price Fictional house for sale 01 Jigjiga Yar 3beds 1baths Parking Reliable water From Jan 1, 2027, URL: /properties/hova-sale-001
+			1594 image Property listing image
+			1595 text Demo data
+			1596 text Verified
+			1597 strong
+				1598 text $
+				1599 text 46500
+				1600 text sale price
+			1601 heading Fictional house for sale 01
+			1603 text Jigjiga Yar
+			1604 text 3
+			1605 text beds
+			1606 text 1
+			1607 text baths
+			1608 text Parking
+			1609 text Reliable water
+			1610 paragraph
+				1611 text From Jan 1, 2027
+		1612 link Property listing image Demo data Verified $51000sale price Fictional apartment for sale 02 Shacabka 2beds 1baths Parking Reliable water From Jan 1, 2027, URL: /properties/hova-sale-002
+			1614 image Property listing image
+			1615 text Demo data
+			1616 text Verified
+			1617 strong
+				1618 text $
+				1619 text 51000
+				1620 text sale price
+			1621 heading Fictional apartment for sale 02
+			1623 text Shacabka
+			1624 text 2
+			1625 text beds
+			1626 text 1
+			1627 text baths
+			1628 text Parking
+			1629 text Reliable water
+			1630 paragraph
+				1631 text From Jan 1, 2027
+		1632 link Property listing image Demo data Verified $55500sale price Fictional house for sale 03 26 June 3beds 2baths Furnished Parking From Jan 1, 2027, URL: /properties/hova-sale-003
+			1634 image Property listing image
+			1635 text Demo data
+			1636 text Verified
+			1637 strong
+				1638 text $
+				1639 text 55500
+				1640 text sale price
+			1641 heading Fictional house for sale 03
+			1643 text 26 June
+			1644 text 3
+			1645 text beds
+			1646 text 2
+			1647 text baths
+			1648 text Furnished
+			1649 text Parking
+			1650 paragraph
+				1651 text From Jan 1, 2027
+		1652 link Property listing image Demo data Verified $60000sale price Fictional apartment for sale 04 Ahmed Dhagah 2beds 1baths Parking Reliable water From Jan 1, 2027, URL: /properties/hova-sale-004
+			1654 image Property listing image
+			1655 text Demo data
+			1656 text Verified
+			1657 strong
+				1658 text $
+				1659 text 60000
+				1660 text sale price
+			1661 heading Fictional apartment for sale 04
+			1663 text Ahmed Dhagah
+			1664 text 2
+			1665 text beds
+			1666 text 1
+			1667 text baths
+			1668 text Parking
+			1669 text Reliable water
+			1670 paragraph
+				1671 text From Jan 1, 2027
+		1672 link Property listing image Demo data Verified $64500sale price Fictional house for sale 05 Ibrahim Koodbuur 3beds 1baths Parking Reliable water From Jan 1, 2027, URL: /properties/hova-sale-005
+			1674 image Property listing image
+			1675 text Demo data
+			1676 text Verified
+			1677 strong
+				1678 text $
+				1679 text 64500
+				1680 text sale price
+			1681 heading Fictional house for sale 05
+			1683 text Ibrahim Koodbuur
+			1684 text 3
+			1685 text beds
+			1686 text 1
+			1687 text baths
+			1688 text Parking
+			1689 text Reliable water
+			1690 paragraph
+				1691 text From Jan 1, 2027
+		1692 link Property listing image Demo data Verified $69000sale price Fictional apartment for sale 06 New Hargeisa 2beds 2baths Furnished Parking From Jan 1, 2027, URL: /properties/hova-sale-006
+			1694 image Property listing image
+			1695 text Demo data
+			1696 text Verified
+			1697 strong
+				1698 text $
+				1699 text 69000
+				1700 text sale price
+			1701 heading Fictional apartment for sale 06
+			1703 text New Hargeisa
+			1704 text 2
+			1705 text beds
+			1706 text 2
+			1707 text baths
+			1708 text Furnished
+			1709 text Parking
+			1710 paragraph
+				1711 text From Jan 1, 2027
+	1712 contentinfo
+		1713 link HOVA
+			1714 image HOVA
+		1715 text Rent, buy, or find an engineer with HOVA.
+	1716 button Ask HOVA
+		1717 image HOVA
+	1720 element
+		1721 element
+	1723 alert
+Post-cell AX evidence (untrusted page content; execution status unchanged):
+Browser tab: tab_74600db4-7159-4488-bebc-68e0a8f3e2a0, Title: "HOVA — Your next place in Hargeisa", URL: "http://localhost:3000/".
+Post-cell AX already delivered in cell.
+Screenshot reference: {"path":"C:\\Users\\pc\\AppData\\Local\\Temp\\manus-browser-artifacts-wiemm8\\screenshot-sDcsvL\\HOVA — Your next place in Hargeisa.png","mimeType":"image/png"}

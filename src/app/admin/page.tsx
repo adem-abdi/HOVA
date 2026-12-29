@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, LockKeyhole, RefreshCw, ShieldCheck } from "lucide-react";
+import { LockKeyhole, RefreshCw, ShieldCheck } from "lucide-react";
 
 type RequestRow = { id: string; property_id: string; customer_name: string; phone: string; preferred_date: string; preferred_time: string; note: string; status: "pending" | "confirmed" | "declined"; created_at: string };
 
@@ -56,9 +55,9 @@ export default function AdminPage() {
     await load();
   }
 
-  return <main className="page-shell"><header className="topbar"><Link className="brand" href="/"><span className="brand-mark">H</span>HOVA</Link><Link href="/" className="back-link"><ArrowLeft size={15}/> Back to search</Link><span className="city-pill">Staff dashboard</span></header>
+  return <main className="page-shell">
     <section className="admin-wrap"><div className="admin-intro"><span className="eyebrow"><ShieldCheck size={15}/> INTERNAL TOOL</span><h1>Viewing requests</h1><p>Review new requests and update their status. A viewing is not confirmed until staff confirms it.</p></div>
       {!logged ? <form className="login-card" onSubmit={login}><LockKeyhole size={23}/><h2>Staff sign in</h2><p>Enter the admin password configured in <code>.env.local</code>.</p><input type="password" autoComplete="current-password" required maxLength={300} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Admin password"/><button className="primary-button">Sign in</button>{error && <p className="admin-error">{error}</p>}</form> : <section className="requests-box"><div className="request-heading"><div><h2>Requests</h2><p>{rows.length} total</p></div><button className="refresh-button" onClick={() => void load()} disabled={busy}><RefreshCw size={14}/> Refresh</button></div>{error && <p className="admin-error">{error}</p>}{!rows.length ? <div className="empty-requests"><ShieldCheck size={26}/><b>No viewing requests yet</b><span>Requests appear here only after a customer confirms a viewing.</span></div> : <div className="request-list">{rows.map((row) => <article className="request-row" key={row.id}><div className="request-top"><div><span className={`request-status ${row.status}`}>{row.status}</span><h3>{row.property_id}</h3></div><time>{new Date(row.created_at).toLocaleString()}</time></div><div className="customer-details"><b>{row.customer_name}</b><a href={`tel:${row.phone}`}>{row.phone}</a><span>Preferred: {row.preferred_date}{row.preferred_time ? ` · ${row.preferred_time}` : ""}</span>{row.note && <p>{row.note}</p>}<small>Reference: {row.id}</small></div><div className="request-actions"><button onClick={() => void update(row.id, "confirmed")} disabled={row.status === "confirmed"}>Confirm viewing</button><button onClick={() => void update(row.id, "declined")} disabled={row.status === "declined"}>Decline</button></div></article>)}</div>}</section>}
-    </section><footer><Link className="brand" href="/"><span className="brand-mark">H</span>HOVA</Link><span>Internal staff dashboard</span></footer>
+    </section>
   </main>;
 }
