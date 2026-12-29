@@ -34,6 +34,38 @@ export const propertySchema = z.object({
 
 export type Property = z.infer<typeof propertySchema>;
 
+export const engineerSpecialtySchema = z.enum(["civil", "structural", "architectural", "electrical", "water_plumbing"]);
+export const engineerProjectTypeSchema = z.enum(["residential", "commercial", "infrastructure", "renovation", "water_plumbing"]);
+export type EngineerSpecialty = z.infer<typeof engineerSpecialtySchema>;
+export type EngineerProjectType = z.infer<typeof engineerProjectTypeSchema>;
+export const engineerProjectSchema = z.object({
+  id: z.string().min(1),
+  engineer_id: z.string().min(1),
+  title: z.string().min(1),
+  type: engineerProjectTypeSchema,
+  description: z.string(),
+  year: z.number().int().min(1900).max(2200),
+  location: z.string().min(1),
+  images: z.array(z.string()),
+});
+export type EngineerProject = z.infer<typeof engineerProjectSchema>;
+
+export const engineerSchema = z.object({
+  id: z.string().min(1),
+  name: z.string().min(1),
+  photo: z.string().min(1),
+  specialty: engineerSpecialtySchema,
+  neighbourhood: z.string().min(1),
+  years_experience: z.number().int().nonnegative(),
+  short_bio: z.string(),
+  rating: z.number().min(0).max(5),
+  review_count: z.number().int().nonnegative(),
+  verified: z.boolean(),
+  is_demo: z.boolean(),
+  projects: z.array(engineerProjectSchema).default([]),
+});
+export type Engineer = z.infer<typeof engineerSchema>;
+
 export const viewingRequestSchema = z.object({
   id: z.string().min(1),
   property_id: z.string().min(1),

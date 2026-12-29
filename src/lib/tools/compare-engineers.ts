@@ -1,0 +1,4 @@
+import { z } from "zod";
+import { getEngineerRepository } from "@/lib/repository";
+export const compareEngineersInput = z.object({ ids: z.array(z.string().min(1).max(100)).min(2).max(4) });
+export async function compareEngineersTool(raw: unknown) { const parsed = compareEngineersInput.safeParse(raw); if (!parsed.success) return { ok: false as const, error: "Choose between two and four engineers to compare." }; try { const all = await getEngineerRepository().listEngineers(); const selected = parsed.data.ids.map((id) => all.find((engineer) => engineer.id === id)).filter((engineer): engineer is NonNullable<typeof engineer> => Boolean(engineer)); return selected.length === parsed.data.ids.length ? { ok: true as const, data: selected } : { ok: false as const, error: "One or more engineers could not be found." }; } catch (error) { return { ok: false as const, error: `Engineer comparison failed: ${error instanceof Error ? error.message : "Unknown database error"}` }; } }

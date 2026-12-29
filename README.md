@@ -14,7 +14,7 @@ HOVA is a mobile-first real estate search demo for Hargeisa, Somaliland. It help
 
 1. Copy `.env.example` to `.env.local`.
 2. Configure live AI chat in `.env.local` using the provider-neutral settings below. Without `AI_API_KEY`, manual filtering still works.
-3. To use Supabase, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the project URL and a **server-side secret/service-role key** (never a publishable/anon key), then run `supabase/schema.sql` in a fresh project and load `supabase/seed.sql`. For an existing Phase 1 database, run `supabase/migrations/20261228_phase2_listings.sql` followed by `supabase/migrations/20261228_phase2_demo_catalog.sql`; the migrations preserve existing rows and add the expanded fictional catalog without dropping the table. If either Supabase value is absent, the server uses a seeded in-memory repository.
+3. To use Supabase, set `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the project URL and a **server-side secret/service-role key** (never a publishable/anon key), then run `supabase/schema.sql` in a fresh project and load `supabase/seed.sql`. For an existing database, run the Phase 2 migrations followed by `supabase/migrations/20261229_phase3_engineers.sql`; these migrations preserve existing rows and add the engineer catalog without dropping tables. If either Supabase value is absent, the server uses seeded in-memory repositories.
 4. Set a strong `ADMIN_PASSWORD` and a random `SESSION_SECRET` of at least 32 characters to enable staff sign-in at `/admin`.
 5. Optionally set `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` for the embedded map. The “Open in Google Maps” link works without this key.
 6. Run `npm install`, `npm run dev`, then open `http://localhost:3000`.
@@ -59,8 +59,8 @@ Try an impossible budget to see alternatives clearly marked as not exact matches
 
 ## Roadmap
 
-Out of scope for this MVP: engineers/construction professional profiles, QR codes, payments, reservations, subscriptions, broker/owner portals, customer accounts, voice, multi-agent systems, and vector databases.
+Out of scope for this MVP: QR codes, payments, reservations, subscriptions, broker/owner portals, customer accounts, voice, multi-agent systems, and vector databases.
 
 ## HOVA V2 progress
 
-Phase 1 is implemented on the `phase-1-clean-results` branch. Phase 2 adds `listing_type` (`rent`/`sale`), `property_type` (`house`/`apartment`/`office`), `price_usd`, office `size_sqm`, deterministic rent/sale-separated ranking, sale-price search, and buyer viewing requests. The non-destructive migration preserves existing rows, while fresh setup uses the final schema and expanded fictional seed. Search results still use structured cards, raw IDs and database fields are not presented to users, and the Somali Verified label remains `La xaqiijiyay`.
+Phase 1 is implemented on the `phase-1-clean-results` branch. Phase 2 adds rent/sale listings and viewing requests. Phase 3 adds `/engineers`, engineer profiles and project galleries, server-only Supabase/in-memory repositories, deterministic review-adjusted ranking, bilingual agent tools (`search_engineers`, `get_engineer_details`, `compare_engineers`), and 10 fictional demo engineers with projects. Try “Who is the best engineer in Hargeisa?”, “Find me an experienced electrical engineer”, “What projects has he done?”, “Compare the top two structural engineers”, or “Waa kuma injineerka ugu fiican?”.

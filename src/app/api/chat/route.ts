@@ -11,6 +11,9 @@ import { checkAvailabilityInput, checkAvailabilityTool } from "@/lib/tools/check
 import { prepareViewingRequestInput, prepareViewingRequestTool } from "@/lib/tools/prepare-viewing-request";
 import { parseHousingIntent, type SearchArguments } from "@/lib/search-intent";
 import { detectLanguage } from "@/lib/dictionary";
+import { searchEngineersInput, searchEngineersTool } from "@/lib/tools/search-engineers";
+import { getEngineerDetailsInput, getEngineerDetailsTool } from "@/lib/tools/get-engineer-details";
+import { compareEngineersInput, compareEngineersTool } from "@/lib/tools/compare-engineers";
 
 export const maxDuration = 60;
 const requestSchema = z.object({ messages: z.array(z.unknown()).min(1).max(30) });
@@ -61,6 +64,9 @@ export async function POST(request: Request) {
       compare_properties: tool({ description: "Compare two to four property database records side by side.", inputSchema: comparePropertiesInput, execute: comparePropertiesTool }),
       check_availability: tool({ description: "Read the latest status of a property before discussing a viewing.", inputSchema: checkAvailabilityInput, execute: checkAvailabilityTool }),
       prepare_viewing_request: tool({ description: "Prepare a rental or buyer viewing-request draft and open the human confirmation form; this never writes a request and does not process payment.", inputSchema: prepareViewingRequestInput, execute: prepareViewingRequestTool }),
+      search_engineers: tool({ description: "Search ranked HOVA engineer profiles. Use limit 1 for a singular best engineer and up to 3 for plural requests.", inputSchema: searchEngineersInput, execute: searchEngineersTool }),
+      get_engineer_details: tool({ description: "Fetch one engineer's profile and projects.", inputSchema: getEngineerDetailsInput, execute: getEngineerDetailsTool }),
+      compare_engineers: tool({ description: "Compare two to four engineer profiles.", inputSchema: compareEngineersInput, execute: compareEngineersTool }),
     },
     onError: () => console.error("HOVA model stream failed"),
   });

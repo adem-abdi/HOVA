@@ -1,0 +1,6 @@
+import { z } from "zod";
+import { getEngineerRepository } from "@/lib/repository";
+import { engineerProjectTypeSchema, engineerSpecialtySchema } from "@/lib/domain";
+import { rankEngineers } from "@/lib/engineer-ranking";
+export const searchEngineersInput = z.object({ name: z.string().max(100).optional(), specialty: engineerSpecialtySchema.optional(), area: z.string().max(80).optional(), minRating: z.number().min(0).max(5).optional(), minExperience: z.number().int().nonnegative().optional(), verified: z.boolean().optional(), projectType: engineerProjectTypeSchema.optional(), sortBy: z.enum(["rating", "experience"]).default("rating"), limit: z.number().int().min(1).max(10).default(3) });
+export async function searchEngineersTool(raw: unknown) { const parsed = searchEngineersInput.safeParse(raw); if (!parsed.success) return { ok: false as const, error: "Invalid engineer search criteria." }; try { const { area, ...criteria } = parsed.data; return { ok: true as const, data: rankEngineers(await getEngineerRepository().listEngineers(), { ...criteria, neighbourhood: area }) }; } catch (error) { return { ok: false as const, error: `Engineer search failed: ${error instanceof Error ? error.message : "Unknown database error"}` }; } }
