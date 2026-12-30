@@ -6,7 +6,7 @@ import Link from "next/link";
 import { DefaultChatTransport, type UIMessage } from "ai";
 import { useChat } from "@ai-sdk/react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { MapPin, Send, X } from "lucide-react";
+import { MapPin, MessageCircle, Send, X } from "lucide-react";
 import type { Engineer, Property } from "@/lib/domain";
 import { detectLanguage, t, translateError, type Language } from "@/lib/dictionary";
 import { formatFutureAvailability } from "@/lib/presentation";
@@ -116,7 +116,7 @@ function ChatPanel({ open, onOpen, onClose, initialPrompt }: { open: boolean; on
       document.documentElement.style.removeProperty("--chat-visible-viewport-bottom");
     };
   }, []);
-  return <><button id="chat-fab" className="chat-fab" type="button" onClick={() => open ? onClose() : onOpen()} aria-label={language === "so" ? "Fur HOVA" : "Ask HOVA"}><span className="chat-fab-logo"><Image src="/logo.png" width={1274} height={361} unoptimized alt="HOVA" /></span><span>{language === "so" ? "Weydii HOVA" : "Ask HOVA"}</span></button>
+  return <><button id="chat-fab" className="chat-fab" type="button" style={{ height: 56, minHeight: 56, justifyContent: "center", gap: 8, padding: "0 18px" }} onClick={() => open ? onClose() : onOpen()} aria-label={language === "so" ? "Fur HOVA" : "Ask HOVA"}><MessageCircle size={17} aria-hidden="true" /><span>{language === "so" ? "Weydii HOVA" : "Ask HOVA"}</span></button>
     {open && <button className="chat-backdrop is-open" type="button" onClick={onClose} aria-label={language === "so" ? "Xir wada sheekaysiga" : "Close chat"} />}
     <aside className={`hova-chat ${open ? "is-open" : ""}`} aria-label={language === "so" ? "Kaaliyaha HOVA" : "HOVA assistant"} aria-hidden={!open}>
       <div className="chat-top"><div className="chat-brand"><Image src="/logo.png" width={1274} height={361} unoptimized alt="HOVA" /><strong>HOVA</strong><span>{language === "so" ? "Kaaliye" : "Assistant"}</span></div><button type="button" className="icon-button" onClick={onClose} aria-label={language === "so" ? "Xir" : "Close"}><X size={20} /></button></div>
