@@ -51,7 +51,7 @@ export function HovaHeader() {
       <Link className={isListings && listingType === "sale" ? "active" : ""} href={href("/properties?type=sale")}>{labels[2]}</Link>
       <Link className={pathname.startsWith("/engineers") ? "active" : ""} href={href("/engineers")}>{labels[3]}</Link>
     </nav>
-    <details className="mobile-menu"><summary aria-label="Menu">☰</summary><div className="mobile-menu-panel"><Link href={href("/")}>{labels[0]}</Link><Link href={href("/properties?type=rent")}>{labels[1]}</Link><Link href={href("/properties?type=sale")}>{labels[2]}</Link><Link href={href("/engineers")}>{labels[3]}</Link></div></details>
+    <details className="mobile-menu" onClick={(event) => { if (event.target instanceof Element && event.target.closest("a")) event.currentTarget.open = false; }}><summary aria-label="Menu">☰</summary><div className="mobile-menu-panel"><Link href={href("/")}>{labels[0]}</Link><Link href={href("/properties?type=rent")}>{labels[1]}</Link><Link href={href("/properties?type=sale")}>{labels[2]}</Link><Link href={href("/engineers")}>{labels[3]}</Link></div></details>
   </header>;
 }
 
