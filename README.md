@@ -58,6 +58,10 @@ Try “Tell me about engineer Abdi and their projects” or “Which engineer ha
 
 Try an impossible budget to see alternatives clearly marked as not exact matches, or search for an unavailable listing to confirm it cannot be requested. Manual search uses the same deterministic ranking code as the agent.
 
+## Mobile and chat UI follow-up
+
+The `mobile-chat-navigation-fixes` branch moves Availability into the normal property-page flow on smaller screens, closes chat when a result is opened without clearing its history, presents phone chat as a keyboard-aware bottom sheet, trims and enlarges the logo, and removes Staff/Soomaali navigation controls. `/admin` remains reachable by address.
+
 ## Checks
 
 - `npm run typecheck`

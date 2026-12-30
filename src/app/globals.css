@@ -31,15 +31,14 @@ img { max-width: 100%; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--green); font-size: 12px; line-height: 1.3; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
 
-/* Shared header, navigation, locale switch and footer */
+/* Shared header, navigation and footer */
 .reference-header, .hova-global-header { display: flex; align-items: center; gap: 24px; width: min(1240px, calc(100% - 48px)); min-height: 72px; margin-inline: auto; padding: 10px 0; }
 .hova-global-header { position: relative; z-index: 25; }
 .reference-logo { display: inline-flex; flex: 0 0 auto; align-items: center; text-decoration: none; }
-.reference-logo img { display: block; width: auto; height: 43px; object-fit: contain; }
+.reference-logo img { display: block; width: auto; height: 56px; object-fit: contain; }
 .reference-nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
-.reference-nav a, .language-button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 15px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; }
-.reference-nav a:hover, .reference-nav a.active, .language-button:hover { background: var(--green-soft); color: var(--green); }
-.language-button { border: 1px solid var(--line); background: var(--surface); }
+.reference-nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 15px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.reference-nav a:hover, .reference-nav a.active { background: var(--green-soft); color: var(--green); }
 .mobile-menu { display: none; position: relative; }
 .mobile-menu summary { display: grid; place-items: center; min-width: 44px; min-height: 44px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--green); font-size: 18px; cursor: pointer; list-style: none; }
 .mobile-menu summary::-webkit-details-marker { display: none; }
@@ -50,9 +49,8 @@ img { max-width: 100%; }
 .hova-global-footer .reference-logo img { height: 38px; }
 .hova-global-footer > span:last-child { margin-left: auto; text-align: right; }
 .hova-global-header.home-header { position: absolute; top: 10px; left: 50%; z-index: 30; transform: translateX(-50%); border-bottom: 1px solid rgb(255 255 255 / 24%); }
-.home-header .reference-nav a, .home-header .language-button { color: white; }
+.home-header .reference-nav a { color: white; }
 .home-header .reference-nav a:hover, .home-header .reference-nav a.active { background: rgb(255 255 255 / 16%); color: white; }
-.home-header .language-button { border-color: rgb(255 255 255 / 55%); background: rgb(17 24 20 / 14%); }
 .home-header .mobile-menu summary { border-color: rgb(255 255 255 / 50%); background: rgb(17 24 20 / 15%); color: white; }
 
 /* Landing page */
@@ -318,11 +316,11 @@ img { max-width: 100%; }
 .hova-chat.is-open { display: flex; }
 .chat-top { display: flex; min-height: 68px; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 17px; border-bottom: 1px solid var(--line); }
 .chat-brand { display: flex; align-items: center; gap: 9px; }
-.chat-brand img { width: auto; height: 34px; object-fit: contain; }
+.chat-brand img { width: auto; height: 48px; object-fit: contain; }
 .chat-brand strong { font-size: 17px; }
 .chat-brand span { color: var(--muted); font-size: 13px; }
 .icon-button { display: grid; min-width: 44px; min-height: 44px; place-items: center; border: 0; border-radius: 50%; background: var(--background); color: var(--ink); cursor: pointer; }
-.chat-messages { display: flex; flex: 1; flex-direction: column; gap: 12px; overflow-y: auto; padding: 18px; overscroll-behavior: contain; }
+.chat-messages { display: flex; min-height: 0; flex: 1; flex-direction: column; gap: 12px; overflow-y: auto; padding: 18px; overscroll-behavior: contain; }
 .chat-welcome { display: grid; gap: 12px; }
 .bot-bubble, .me-bubble { max-width: 90%; margin: 0; padding: 11px 14px; border-radius: 16px 16px 16px 4px; background: var(--green-soft); color: var(--ink); line-height: 1.55; }
 .me-bubble { align-self: flex-end; border-radius: 16px 16px 4px 16px; background: var(--green); color: white; }
@@ -351,9 +349,10 @@ img { max-width: 100%; }
 .chat-send { display: grid; width: 44px; height: 44px; flex: 0 0 auto; place-items: center; border: 0; border-radius: 50%; background: var(--green); color: white; cursor: pointer; }
 .chat-send:disabled { opacity: .55; cursor: not-allowed; }
 .chat-error { padding: 11px 13px; border-radius: 12px; color: #883b31; background: #fff0ed; }
-.chat-fab, #chat-fab { position: fixed; right: 22px; bottom: 20px; z-index: 90; display: inline-flex; min-height: 60px; align-items: center; gap: 9px; padding: 0 19px 0 9px; border: 0; border-radius: 999px; background: var(--green); color: white; font-size: 15px; font-weight: 650; box-shadow: 0 10px 28px rgb(17 24 20 / 25%); cursor: pointer; }
-.chat-fab-logo { display: grid; width: 42px; height: 42px; place-items: center; overflow: hidden; border-radius: 50%; background: white; }
-.chat-fab-logo img { width: 34px; height: 34px; object-fit: contain; }
+.chat-fab, #chat-fab { position: fixed; right: 22px; bottom: 20px; z-index: 90; display: inline-flex; min-height: 68px; align-items: center; gap: 9px; padding: 0 19px 0 8px; border: 0; border-radius: 999px; background: var(--green); color: white; font-size: 15px; font-weight: 650; box-shadow: 0 10px 28px rgb(17 24 20 / 25%); cursor: pointer; }
+.chat-fab-logo { display: grid; width: 132px; height: 50px; place-items: center; overflow: hidden; border-radius: 12px; background: white; }
+.chat-fab-logo img { width: 120px; height: auto; max-height: 40px; object-fit: contain; }
+.chat-backdrop { display: none; }
 .typing { display: flex; align-items: center; gap: 5px; color: var(--muted); }
 .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 1s infinite alternate; }
 .typing span:nth-child(2) { animation-delay: .2s; }
@@ -398,15 +397,18 @@ img { max-width: 100%; }
   .how-section { gap: 28px; }
 }
 
+@media (max-width: 1023px) {
+  .detail-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 18px; }
+  .availability-card { position: static; order: -1; }
+}
+
 @media (max-width: 720px) {
   .page-shell, .reference-page { width: min(100% - 32px, 600px); }
   .reference-header, .hova-global-header { width: calc(100% - 32px); min-height: 64px; gap: 9px; }
-  .hova-global-header .reference-logo img { height: 38px; }
+  .hova-global-header .reference-logo img { height: 44px; }
   .reference-nav.desktop-nav { display: none; }
   .mobile-menu { display: block; margin-left: auto; }
   .hova-global-header.home-header { top: 4px; }
-  .home-header .language-button { margin-left: auto; }
-  .home-header .mobile-menu { margin-left: 0; }
   .hova-global-footer { display: grid; grid-template-columns: auto 1fr; width: calc(100% - 32px); gap: 9px 16px; margin-top: 32px; padding: 18px 0 96px; font-size: 13px; }
   .hova-global-footer > span:last-child { grid-column: 2; margin-left: 0; text-align: left; }
   .home-hero { min-height: 620px; align-items: center; background-position: 58% center; }
@@ -491,11 +493,6 @@ img { max-width: 100%; }
   .detail-grid { grid-template-columns: 1fr; gap: 18px; padding-top: 18px; }
   .detail-facts { gap: 0 9px; }
   .map-wrap { height: 220px; }
-  .availability-card { position: fixed; right: 0; bottom: 0; left: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 16px calc(9px + env(safe-area-inset-bottom)); border: 1px solid var(--line); border-radius: 17px 17px 0 0; box-shadow: 0 -8px 30px rgb(17 24 20 / 12%); }
-  .availability-card h2, .availability-card > p, .availability-card > small { display: none; }
-  .availability-card .primary-button { width: auto; min-height: 46px; flex: 0 0 auto; margin: 0; padding-inline: 15px; font-size: 13px; }
-  .availability-card .primary-button svg { flex: 0 0 auto; }
-  .hova-shell:has(.detail-page) ~ .chat-fab { bottom: 77px; }
   .directory-hero { padding: 29px 0 17px; }
   .directory-hero h1 { font-size: 38px; }
   .directory-hero p { font-size: 15px; }
@@ -516,9 +513,13 @@ img { max-width: 100%; }
   .requests-box { padding: 14px; }
   .request-top { align-items: start; }
   .request-top time { max-width: 130px; text-align: right; }
-  .hova-chat { inset: 0; width: 100%; height: 100dvh; border: 0; }
-  .chat-fab, #chat-fab { right: 13px; bottom: 13px; min-height: 56px; padding-right: 15px; }
-  .chat-fab-logo { width: 39px; height: 39px; }
+  .chat-backdrop.is-open { position: fixed; inset: 0; z-index: 99; display: block; width: 100%; height: 100%; border: 0; background: rgb(17 24 20 / 48%); }
+  .hova-chat { inset: auto 0 var(--chat-visible-viewport-bottom, 0px); width: 100%; height: min(75dvh, calc(var(--chat-visible-viewport-height, 100dvh) - 8px)); max-height: calc(var(--chat-visible-viewport-height, 100dvh) - 8px); overflow: hidden; border: 0; border-top: 1px solid var(--line); border-radius: 20px 20px 0 0; box-shadow: 0 -12px 42px rgb(17 24 20 / 18%); }
+  .chat-top { min-height: 72px; }
+  .chat-fab, #chat-fab { right: 13px; bottom: 13px; min-height: 64px; padding-right: 15px; }
+  .chat-fab-logo { width: 120px; height: 46px; }
+  .chat-fab-logo img { width: 108px; max-height: 36px; }
+  .chat-ask { margin-bottom: calc(12px + env(safe-area-inset-bottom)); }
   .chat-messages { padding: 15px; }
   .mini-photo, .engineer-mini .mini-avatar { width: 76px; }
   .mini-content b { max-width: 220px; }
@@ -536,8 +537,7 @@ img { max-width: 100%; }
 @media (max-width: 390px) {
   .page-shell, .reference-page { width: calc(100% - 28px); }
   .hova-global-header { width: calc(100% - 28px); }
-  .hova-global-header .reference-logo img { height: 35px; }
-  .language-button { min-height: 42px; padding-inline: 10px; font-size: 12px; }
+  .hova-global-header .reference-logo img { height: 44px; }
   .mobile-menu summary { min-width: 42px; min-height: 42px; }
   .home-hero-inner { width: calc(100% - 28px); }
   .home-hero h1 { font-size: 41px; }
